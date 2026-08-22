@@ -1,0 +1,206 @@
+import { useEffect, useMemo, useState } from 'react'
+import { EditProfileModal } from '../profile/EditProfileModal'
+import { fetchMyProfile } from '../profile/employeeApi'
+import { ProfileView } from '../profile/ProfileView'
+import {
+  getFullName,
+  getUserId,
+  type AuthUser,
+  type EmployeeProfile,
+} from '../profile/profile.types'
+import './dashboard.css'
+
+type NavTarget = 'profile' | 'attendance' | 'leave'
+
+type EmployeeDashboardProps = {
+  user?: AuthUser
+  onNavigate?: (target: NavTarget) => void
+}
+
+const QUICK_LINKS: { key: NavTarget; icon: string; title: string; copy: string }[] = [
+  { key: 'profile',    icon: '👤', title: 'My Profile',      copy: 'View and update your personal & job record.' },
+  { key: 'attendance', icon: '🕐', title: 'Attendance',      copy: 'Check in, check out, and review logged hours.' },
+  { key: 'leave',      icon: '🗓', title: 'Leave Requests',  copy: 'Apply for leave and track approval status.' },
+]
+
+function statusClass(s?: string) {
+  if (!s) return 'status status-inactive'
+  const map: Record<string, string> = {
+    Active:     'status status-active',
+    Probation:  'status status-probation',
+    'On Leave': 'status status-on-leave',
+    Inactive:   'status status-inactive',
+    Terminated: 'status status-terminated',
+  }
+  return map[s] ?? 'status status-inactive'
+}
+
+export function EmployeeDashboard({ user, onNavigate }: EmployeeDashboardProps) {
+  const [profile, setProfile] = useState<EmployeeProfile | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [editing, setEditing] = useState(false)
+  const [showProfile, setShowProfile] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    fetchMyProfile()
+      .then((result) => {
+        if (!cancelled) { setProfile(result.data); setLoading(false) }
+      })
+      .catch((err) => {
+        if (!cancelled) { setError((err as Error).message); setLoading(false) }
+      })
+    return () => { cancelled = true }
+  }, [])
+
+  const name = getFullName(profile)
+  const initials = name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+
+  const activity = useMemo(() => {
+    const items = [
+      {
+        title: 'Welcome to Dayflow HRMS',
+        detail: 'Use the cards below to navigate to Profile, Attendance, or Leave Requests.',
+      },
+    ]
+    if (profile?.updatedAt) {
+      items.unshift({
+        title: 'Profile last updated',
+        detail: new Date(profile.updatedAt).toLocaleString(),
+      })
+    }
+    if (profile?.jobDetails?.employmentStatus === 'On Leave') {
+      items.unshift({
+        title: '⚠️ Leave alert',
+        detail: 'Your employment status is currently set to On Leave.',
+      })
+    }
+    return items
+  }, [profile])
+
+  function handleNavigate(target: NavTarget) {
+    if (target === 'profile') setShowProfile(true)
+    onNavigate?.(target)
+  }
+
+  return (
+    <section className="dash">
+      <p className="dash-kicker">Employee workspace</p>
+      <h1>Dashboard</h1>
+      <p>Quick access to the records you use every day.</p>
+
+      {error ? <p className="dash-error">{error}</p> : null}
+
+      {/* ── Profile summary card ─────────────────────────────────────── */}
+      <div className="card profile-card">
+        <div className="dash-avatar">
+          {loading ? (
+            <span className="skeleton skeleton-avatar" style={{ width: 80, height: 80 }} />
+          ) : profile?.profilePicture ? (
+            <img src={profile.profilePicture} alt={name} />
+          ) : (
+            initials || 'ME'
+          )}
+        </div>
+        <div style={{ flex: 1 }}>
+          {loading ? (
+            <>
+              <span className="skeleton skeleton-text wide" style={{ display: 'block', marginBottom: 8 }} />
+              <span className="skeleton skeleton-text short" style={{ display: 'block', marginBottom: 6 }} />
+              <span className="skeleton skeleton-text short" style={{ display: 'block' }} />
+            </>
+          ) : (
+            <>
+              <h2>{name}</h2>
+              <p>
+                {profile?.jobDetails?.designation || 'Designation pending'}
+                {profile?.jobDetails?.department ? ` · ${profile.jobDetails.department}` : ''}
+              </p>
+              <p style={{ marginTop: 4 }}>
+                ID: {profile ? getUserId(profile) : user?.id || '—'}
+                {profile?.jobDetails?.employmentStatus ? (
+                  <>
+                    {' '}&nbsp;
+                    <span className={statusClass(profile.jobDetails.employmentStatus)}>
+                      {profile.jobDetails.employmentStatus}
+                    </span>
+                  </>
+                ) : null}
+              </p>
+              <div className="profile-card-actions">
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.35)', color: '#fff' }}
+                  onClick={() => { setShowProfile(true); setEditing(true) }}
+                >
+                  ✏️ Edit profile
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* ── Quick-access cards ───────────────────────────────────────── */}
+      <div className="dash-grid">
+        {QUICK_LINKS.map((link) => (
+          <button
+            key={link.key}
+            type="button"
+            id={`quick-link-${link.key}`}
+            className="card clickable quick-card"
+            onClick={() => handleNavigate(link.key)}
+          >
+            <span className="quick-card-icon">{link.icon}</span>
+            <h3>{link.title}</h3>
+            <p>{link.copy}</p>
+          </button>
+        ))}
+      </div>
+
+      {/* ── Recent activity feed ─────────────────────────────────────── */}
+      <article className="card">
+        <p className="label">Recent activity / alerts</p>
+        <ul className="feed">
+          {activity.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}</strong>
+              <p>{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      {/* ── Inline profile view ──────────────────────────────────────── */}
+      {showProfile && profile ? (
+        <div className="card" style={{ marginTop: 20 }}>
+          <ProfileView
+            profile={profile}
+            role={user?.role || 'Employee'}
+            onEdit={() => setEditing(true)}
+          />
+        </div>
+      ) : null}
+
+      <EditProfileModal
+        open={editing}
+        profile={profile}
+        role={user?.role || 'Employee'}
+        onClose={() => setEditing(false)}
+        onSaved={(next) => {
+          setProfile(next)
+          setEditing(false)
+        }}
+      />
+    </section>
+  )
+}
+
+export default EmployeeDashboard
