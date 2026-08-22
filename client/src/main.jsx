@@ -8,6 +8,7 @@ import App from './App.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
+      <App />
       <AuthProvider>
         <App />
       </AuthProvider>
