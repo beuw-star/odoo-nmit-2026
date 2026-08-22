@@ -3,6 +3,9 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 .profile-shell {
   text-align: left;
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 0;
   color: var(--text);
 }
 

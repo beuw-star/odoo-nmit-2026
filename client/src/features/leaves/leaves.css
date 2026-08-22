@@ -3,15 +3,15 @@
    ============================================= */
 
 :root {
-  --color-bg: #0f1117;
-  --color-surface: #1a1d27;
-  --color-surface-hover: #22263a;
-  --color-border: #2a2e3f;
-  --color-text: #e8eaf0;
-  --color-text-muted: #8b8fa3;
-  --color-primary: #8b5cf6;
-  --color-primary-hover: #9f75ff;
-  --color-primary-glow: rgba(139, 92, 246, 0.25);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-border: var(--color-border);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-glow: var(--color-primary-glow);
   --color-paid: #38bdf8;
   --color-paid-bg: rgba(56, 189, 248, 0.12);
   --color-sick: #f43f5e;
@@ -22,21 +22,21 @@
   --color-success-bg: rgba(16, 185, 129, 0.15);
   --color-danger: #ef4444;
   --color-danger-bg: rgba(239, 68, 68, 0.15);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
-  --shadow-modal: 0 12px 48px rgba(0, 0, 0, 0.7);
-  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-card: var(--shadow-card);
+  --shadow-modal: var(--shadow-modal);
+  --transition: var(--transition);
+  --font-family: var(--font-family);
 }
 
 /* ---------- Time Off Main Layout ---------- */
 .timeoff-container {
-  max-width: 1200px;
+  max-width: 1350px;
   margin: 0 auto;
-  padding: 2rem 1.75rem;
+  padding: 0;
 }
 
 /* ---------- Admin Top Tabs ---------- */

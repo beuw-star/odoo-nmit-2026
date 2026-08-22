@@ -3,29 +3,29 @@
  *
  * Fetch-based API client for the Attendance module.
  *
- * In production, replace the header-based auth with real token injection:
- *   const token = localStorage.getItem('authToken')
- *   headers: { Authorization: `Bearer ${token}` }
- *
- * The BASE_URL is empty so requests go through Vite's proxy (vite.config.js)
- * which should forward /api/** → http://localhost:3001.
+ * Automatically includes JWT Authorization header and httpOnly credentials.
  */
 
 const BASE_URL = '/api/attendance'
 
 /**
  * Builds the standard request headers.
- * During development, identity is passed via stub headers.
- * Replace with Authorization: Bearer <token> in production.
+ * Attaches Authorization Bearer token if present in localStorage or passed in user context.
  *
- * @param {{ id: string, email: string, role: string }} user
+ * @param {{ id?: string, email?: string, role?: string }} user
  */
 function makeHeaders(user = {}) {
+  const token =
+    typeof window !== 'undefined'
+      ? localStorage.getItem('token') || sessionStorage.getItem('token')
+      : null
+
   return {
     'Content-Type': 'application/json',
-    'x-user-id': user.id ?? '',
-    'x-user-email': user.email ?? '',
-    'x-user-role': user.role ?? 'Employee',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(user?.id ? { 'x-user-id': user.id } : {}),
+    ...(user?.email ? { 'x-user-email': user.email } : {}),
+    ...(user?.role ? { 'x-user-role': user.role } : {}),
   }
 }
 
@@ -33,10 +33,13 @@ function makeHeaders(user = {}) {
  * Generic fetch wrapper — throws on non-ok responses with parsed error messages.
  */
 async function apiFetch(url, options = {}) {
-  const res = await fetch(url, options)
-  const json = await res.json()
+  const res = await fetch(url, {
+    credentials: 'include',
+    ...options,
+  })
+  const json = await res.json().catch(() => ({}))
 
-  if (!res.ok || !json.success) {
+  if (!res.ok || json?.success === false) {
     const message = json?.message ?? `HTTP ${res.status}`
     throw new Error(message)
   }
@@ -48,7 +51,7 @@ async function apiFetch(url, options = {}) {
 
 /**
  * POST /api/attendance/check-in
- * @param {{ id: string, email: string, role: string }} user - current user context
+ * @param {{ id?: string, email?: string, role?: string }} user - current user context
  */
 export async function checkIn(user) {
   return apiFetch(`${BASE_URL}/check-in`, {
@@ -59,7 +62,7 @@ export async function checkIn(user) {
 
 /**
  * POST /api/attendance/check-out
- * @param {{ id: string, email: string, role: string }} user - current user context
+ * @param {{ id?: string, email?: string, role?: string }} user - current user context
  */
 export async function checkOut(user) {
   return apiFetch(`${BASE_URL}/check-out`, {
@@ -70,7 +73,7 @@ export async function checkOut(user) {
 
 /**
  * GET /api/attendance/my-records
- * @param {{ id: string, email: string, role: string }} user
+ * @param {{ id?: string, email?: string, role?: string }} user
  * @param {{ view?: 'daily'|'weekly', startDate?: string, endDate?: string }} params
  */
 export async function getMyRecords(user, params = {}) {
@@ -85,7 +88,7 @@ export async function getMyRecords(user, params = {}) {
 
 /**
  * GET /api/attendance/all  (Admin only)
- * @param {{ id: string, email: string, role: string }} user
+ * @param {{ id?: string, email?: string, role?: string }} user
  * @param {{
  *   employeeId?: string,
  *   status?: string,

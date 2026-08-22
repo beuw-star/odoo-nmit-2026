@@ -8,35 +8,35 @@
 
 /* ─── Design Tokens ─────────────────────────────────────────────────────────── */
 :root {
-  --att-font:         'Inter', system-ui, sans-serif;
-  --att-mono:         'JetBrains Mono', monospace;
+  --att-font:         var(--font-family);
+  --att-mono:         var(--font-mono);
 
   /* Surface */
-  --att-bg:           #0f1117;
-  --att-card-bg:      rgba(255, 255, 255, 0.04);
-  --att-card-border:  rgba(255, 255, 255, 0.08);
-  --att-card-shadow:  0 8px 40px rgba(0, 0, 0, 0.45);
+  --att-bg:           var(--color-bg);
+  --att-card-bg:      var(--color-surface);
+  --att-card-border:  var(--color-border);
+  --att-card-shadow:  var(--shadow-card);
 
   /* Text */
-  --att-text-primary:   #f1f5f9;
-  --att-text-secondary: #94a3b8;
-  --att-text-muted:     #64748b;
+  --att-text-primary:   var(--text-h);
+  --att-text-secondary: var(--text-secondary);
+  --att-text-muted:     var(--text-muted);
 
   /* Status colours */
-  --clr-present:  #4ade80;
+  --clr-present:  #34d399;
   --clr-absent:   #f87171;
   --clr-halfday:  #fbbf24;
-  --clr-leave:    #60a5fa;
-  --clr-muted:    #94a3b8;
+  --clr-leave:    #38bdf8;
+  --clr-muted:    var(--text-muted);
 
   /* Accent */
-  --att-accent:        #6366f1;
-  --att-accent-hover:  #4f52d9;
-  --att-accent-glow:   rgba(99, 102, 241, 0.35);
+  --att-accent:        var(--color-primary);
+  --att-accent-hover:  var(--color-primary-hover);
+  --att-accent-glow:   var(--color-primary-glow);
 
-  --att-radius:    16px;
-  --att-radius-sm: 8px;
-  --att-transition: 0.2s ease;
+  --att-radius:    var(--radius-lg);
+  --att-radius-sm: var(--radius-md);
+  --att-transition: var(--transition);
 }
 
 /* ─── Card ───────────────────────────────────────────────────────────────────  */

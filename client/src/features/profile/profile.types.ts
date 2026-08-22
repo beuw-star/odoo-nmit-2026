@@ -84,9 +84,13 @@ export interface EmployeeListData {
   pagination: PaginationMeta
 }
 
-export function getUserId(profile: EmployeeProfile): string {
+export function getUserId(profile?: EmployeeProfile | null): string {
+  if (!profile) return ''
   if (typeof profile.userId === 'string') return profile.userId
-  return profile.userId?._id || ''
+  if (typeof profile.userId === 'object' && profile.userId !== null) {
+    return (profile.userId as { employeeId?: string; _id?: string }).employeeId || profile.userId._id || ''
+  }
+  return profile._id || ''
 }
 
 export function getFullName(profile?: EmployeeProfile | null): string {

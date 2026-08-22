@@ -1,14 +1,6 @@
-/**
- * Auth Stub Middleware
- *
- * TEMPORARY — will be replaced by Person 1's real auth module.
- *
- * Attaches a mock user to req.user. For testing different roles,
- * pass ?role=Admin or ?role=Employee as a query parameter.
- * Default: Employee with userId 'emp-001'.
- *
- * Admin test user: userId 'admin-001', role 'Admin'
- */
+import jwt from 'jsonwebtoken'
+
+const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_change_me_at_least_64_chars'
 
 const MOCK_USERS = {
   Admin: { id: 'admin-001', name: 'Admin User', role: 'Admin' },
@@ -16,6 +8,25 @@ const MOCK_USERS = {
 }
 
 export function authStub(req, _res, next) {
+  let token = null
+  const authHeader = req.headers.authorization
+  if (authHeader?.startsWith('Bearer ')) {
+    token = authHeader.split(' ')[1]
+  }
+  if (!token && req.cookies?.token) {
+    token = req.cookies.token
+  }
+
+  if (token) {
+    try {
+      const decoded = jwt.verify(token, JWT_SECRET)
+      req.user = decoded
+      return next()
+    } catch {
+      // ignore and fall back to header/query role
+    }
+  }
+
   const role = req.query.role || req.headers['x-user-role'] || 'Employee'
   req.user = MOCK_USERS[role] || MOCK_USERS.Employee
   next()

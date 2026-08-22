@@ -1,5 +1,16 @@
 import type { ApiResponse, EmployeeListData, EmployeeProfile } from './profile.types'
 
+function getHeaders(customHeaders?: Record<string, string>): Record<string, string> {
+  const token =
+    typeof window !== 'undefined'
+      ? localStorage.getItem('token') || sessionStorage.getItem('token')
+      : null
+  return {
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(customHeaders || {}),
+  }
+}
+
 async function parseResponse<T>(res: Response): Promise<ApiResponse<T>> {
   const body = (await res.json().catch(() => ({}))) as ApiResponse<T>
   if (!res.ok || body.success === false) {
@@ -9,7 +20,10 @@ async function parseResponse<T>(res: Response): Promise<ApiResponse<T>> {
 }
 
 export async function fetchMyProfile() {
-  const res = await fetch('/api/employee/me', { credentials: 'include' })
+  const res = await fetch('/api/employee/me', {
+    credentials: 'include',
+    headers: getHeaders(),
+  })
   return parseResponse<EmployeeProfile>(res)
 }
 
@@ -25,12 +39,16 @@ export async function fetchAllEmployees(params: {
 
   const res = await fetch(`/api/employee/all?${query.toString()}`, {
     credentials: 'include',
+    headers: getHeaders(),
   })
   return parseResponse<EmployeeListData>(res)
 }
 
 export async function fetchEmployeeByUserId(userId: string) {
-  const res = await fetch(`/api/employee/${userId}`, { credentials: 'include' })
+  const res = await fetch(`/api/employee/${userId}`, {
+    credentials: 'include',
+    headers: getHeaders(),
+  })
   return parseResponse<EmployeeProfile>(res)
 }
 
@@ -38,7 +56,7 @@ export async function updateMyProfile(payload: Record<string, unknown>) {
   const res = await fetch('/api/employee/me', {
     method: 'PUT',
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify(payload),
   })
   return parseResponse<EmployeeProfile>(res)
@@ -48,7 +66,7 @@ export async function adminUpdateProfile(userId: string, payload: Record<string,
   const res = await fetch(`/api/employee/admin/${userId}`, {
     method: 'PUT',
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify(payload),
   })
   return parseResponse<EmployeeProfile>(res)

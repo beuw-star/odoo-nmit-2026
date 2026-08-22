@@ -1,7 +1,6 @@
 import React, { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import type { UserRole } from '../../context/AuthContext'
 
 interface FieldError {
   msg: string
@@ -24,6 +23,12 @@ export default function SignInPage() {
     return errors.find((e) => e.path === path)?.msg ?? ''
   }
 
+  const handleFillDemo = (email: string, pass = 'password123') => {
+    setFormData({ email, password: pass })
+    setErrors([])
+    setGlobalError('')
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     setErrors([])
@@ -32,9 +37,6 @@ export default function SignInPage() {
 
     try {
       await login(formData)
-      // Role-based redirect happens after login — auth context has the user
-      // We can't read user from hook here since it updates async; navigate based on role
-      // The App router handles role-based redirect via <Navigate> after state update
       navigate(from ?? '/dashboard', { replace: true })
     } catch (err: unknown) {
       const axiosErr = err as {
@@ -44,7 +46,7 @@ export default function SignInPage() {
       if (resp?.data && Array.isArray(resp.data)) {
         setErrors(resp.data)
       } else {
-        setGlobalError(resp?.message ?? 'Something went wrong. Please try again.')
+        setGlobalError(resp?.message ?? 'Invalid credentials. Please verify your email and password.')
       }
     } finally {
       setIsSubmitting(false)
@@ -56,53 +58,57 @@ export default function SignInPage() {
       <div className="auth-card">
         {/* Header */}
         <div className="auth-header">
-          <div className="auth-logo">
-            <span className="auth-logo-icon">⚡</span>
-            <span className="auth-logo-text">Dayflow</span>
+          <div className="auth-brand-badge">
+            <span className="auth-brand-logo">DF</span>
+            <span>Dayflow HRMS</span>
           </div>
-          <h1 className="auth-title">Welcome back</h1>
-          <p className="auth-subtitle">Sign in to your HRMS account</p>
+          <h1 className="auth-title">Welcome Back</h1>
+          <p className="auth-subtitle">Sign in to your employee or admin portal</p>
         </div>
 
-        {/* Global error banner */}
+        {/* Global Error Banner */}
         {globalError && (
-          <div className="auth-alert auth-alert--error" role="alert" id="signin-global-error">
-            <span className="auth-alert-icon">⚠</span>
+          <div className="auth-alert-error" role="alert" id="signin-global-error">
+            <span>⚠️</span>
             <span>{globalError}</span>
           </div>
         )}
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate id="signin-form">
           {/* Email */}
-          <div className="form-group">
-            <label htmlFor="signin-email" className="form-label">
-              Email address
+          <div className="auth-form-group">
+            <label htmlFor="signin-email" className="auth-label">
+              Work Email Address
             </label>
-            <input
-              id="signin-email"
-              type="email"
-              className={`form-input ${getFieldError('email') ? 'form-input--error' : ''}`}
-              placeholder="you@company.com"
-              value={formData.email}
-              onChange={(e) => setFormData((f) => ({ ...f, email: e.target.value }))}
-              autoComplete="email"
-              required
-            />
+            <div className="auth-input-wrapper">
+              <span className="auth-input-icon">✉️</span>
+              <input
+                id="signin-email"
+                type="email"
+                className={`auth-input ${getFieldError('email') ? 'auth-input--error' : ''}`}
+                placeholder="name@dayflow.internal"
+                value={formData.email}
+                onChange={(e) => setFormData((f) => ({ ...f, email: e.target.value }))}
+                autoComplete="email"
+                required
+              />
+            </div>
             {getFieldError('email') && (
-              <p className="form-error" id="signin-email-error">{getFieldError('email')}</p>
+              <p className="auth-field-error" id="signin-email-error">{getFieldError('email')}</p>
             )}
           </div>
 
           {/* Password */}
-          <div className="form-group">
-            <label htmlFor="signin-password" className="form-label">
+          <div className="auth-form-group">
+            <label htmlFor="signin-password" className="auth-label">
               Password
             </label>
-            <div className="form-input-wrapper">
+            <div className="auth-input-wrapper">
+              <span className="auth-input-icon">🔒</span>
               <input
                 id="signin-password"
                 type={showPassword ? 'text' : 'password'}
-                className={`form-input form-input--with-action ${getFieldError('password') ? 'form-input--error' : ''}`}
+                className={`auth-input ${getFieldError('password') ? 'auth-input--error' : ''}`}
                 placeholder="Enter your password"
                 value={formData.password}
                 onChange={(e) => setFormData((f) => ({ ...f, password: e.target.value }))}
@@ -112,38 +118,54 @@ export default function SignInPage() {
               <button
                 type="button"
                 id="signin-toggle-password"
-                className="form-input-action"
+                className="auth-toggle-pwd"
                 onClick={() => setShowPassword((s) => !s)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
-                {showPassword ? '🙈' : '👁'}
+                {showPassword ? '🙈' : '👁️'}
               </button>
             </div>
             {getFieldError('password') && (
-              <p className="form-error" id="signin-password-error">{getFieldError('password')}</p>
+              <p className="auth-field-error" id="signin-password-error">{getFieldError('password')}</p>
             )}
           </div>
 
           <button
             type="submit"
             id="signin-submit"
-            className="btn btn--primary btn--full"
+            className="btn btn--primary"
+            style={{ width: '100%', padding: '0.85rem 1rem', marginTop: '0.5rem' }}
             disabled={isSubmitting}
           >
-            {isSubmitting ? (
-              <span className="btn-loading">
-                <span className="btn-spinner" /> Signing in…
-              </span>
-            ) : (
-              'Sign In'
-            )}
+            {isSubmitting ? 'Signing in…' : 'Sign In to Dayflow →'}
           </button>
         </form>
 
-        <p className="auth-footer-text">
-          Don't have an account?{' '}
-          <Link to="/register" id="signin-register-link" className="auth-link">
-            Create one
+        {/* Quick Demo Credentials for Fast Testing */}
+        <div className="auth-demo-box">
+          <div className="auth-demo-label">Quick Demo Access</div>
+          <div className="auth-demo-buttons">
+            <button
+              type="button"
+              className="btn-demo-quick"
+              onClick={() => handleFillDemo('admin@dayflow.internal')}
+            >
+              👑 Admin Demo
+            </button>
+            <button
+              type="button"
+              className="btn-demo-quick"
+              onClick={() => handleFillDemo('alex.rivera@dayflow.internal')}
+            >
+              👤 Employee Demo
+            </button>
+          </div>
+        </div>
+
+        <p className="auth-footer">
+          Don't have an account yet?{' '}
+          <Link to="/register" id="signin-register-link">
+            Create an account
           </Link>
         </p>
       </div>
