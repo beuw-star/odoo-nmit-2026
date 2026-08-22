@@ -7,6 +7,7 @@ import {
   formatMoney,
   getFullName,
   getUserId,
+  getEmployeeId,
   type EmployeeProfile,
   type UserRole,
 } from './profile.types'
@@ -77,7 +78,7 @@ export function ProfileView({
   }, [initialProfile])
 
   const name = getFullName(profile)
-  const employeeId = getUserId(profile)
+  const employeeId = getEmployeeId(profile)
   const initials = name
     ? name
         .split(' ')

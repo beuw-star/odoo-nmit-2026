@@ -349,6 +349,9 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
                       >
                         <div>
                           <strong style={{ color: 'var(--text-h)' }}>{getFullName(item)}</strong>
+                          <span style={{ marginLeft: 8, fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                            {getEmployeeId(item)}
+                          </span>
                           <p style={{ fontSize: '0.85rem', marginTop: 2 }}>
                             {item.jobDetails?.designation || 'No designation'} ·{' '}
                             {item.jobDetails?.department || 'No department'}
