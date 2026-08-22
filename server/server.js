@@ -22,28 +22,7 @@ import { attendanceRouter } from './src/modules/attendance/index.js'
 import leaveRouter from './src/modules/leave/leaveRoutes.js'
 import payrollRouter from './src/modules/payroll/payrollRoutes.js'
 
-// ─── Database Setup ───────────────────────────────────────────────────────────
-const MONGO_URI =
-  process.env.MONGODB_URI ||
-  process.env.MONGO_URI ||
-  'mongodb://127.0.0.1:27017/dayflow'
-
-export async function connectDB() {
-  try {
-    await mongoose.connect(MONGO_URI)
-    console.log(`✓ MongoDB connected successfully → ${MONGO_URI}`)
-  } catch (error) {
-    console.error('❌ MongoDB connection error:', error.message)
-  }
-}
-
-mongoose.connection.on('disconnected', () => {
-  console.warn('⚠️  MongoDB disconnected. Attempting to reconnect...')
-})
-
-mongoose.connection.on('reconnected', () => {
-  console.log('✓ MongoDB reconnected.')
-})
+import { connectDB } from './src/config/db.js'
 
 // ─── Server & Paths ───────────────────────────────────────────────────────────
 const __filename = fileURLToPath(import.meta.url)

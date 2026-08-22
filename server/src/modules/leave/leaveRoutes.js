@@ -18,9 +18,13 @@ import {
   getMyAllocations,
   getAdminAllocations,
   updateAdminAllocation,
+  fetchPublicHolidays,
 } from './leaveController.js'
 
 const router = Router()
+
+// Public holidays route
+router.get('/holidays', fetchPublicHolidays)
 
 // Multer config for file uploads
 const storage = multer.diskStorage({

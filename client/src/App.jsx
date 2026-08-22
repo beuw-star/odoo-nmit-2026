@@ -115,7 +115,7 @@ function AppShell() {
           {/* Employee routes */}
           <Route path="/dashboard" element={<EmployeeDashboard user={user} />} />
           <Route path="/attendance" element={<EmployeeAttendanceView user={user} />} />
-          <Route path="/timeoff" element={<MyLeavesPage />} />
+          <Route path="/timeoff" element={<MyLeavesPage user={user} />} />
           <Route path="/leaves" element={<Navigate to="/timeoff" replace />} />
           <Route path="/payroll" element={<MyPayrollPage />} />
           <Route path="/profile" element={<ProfileView profile={null} role={user?.role || 'Employee'} />} />
@@ -124,7 +124,7 @@ function AppShell() {
           <Route element={<RoleBasedGuard allowedRoles={['Admin']} />}>
             <Route path="/admin/dashboard" element={<AdminDashboard user={user} />} />
             <Route path="/admin/attendance" element={<AdminAttendanceView user={user} />} />
-            <Route path="/admin/timeoff" element={<AdminLeaveApproval />} />
+            <Route path="/admin/timeoff" element={<AdminLeaveApproval user={user} />} />
             <Route path="/admin/leaves" element={<Navigate to="/admin/timeoff" replace />} />
             <Route path="/admin/payroll" element={<AdminPayrollPage />} />
           </Route>

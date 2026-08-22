@@ -6,15 +6,17 @@
 const BASE = '/api/leaves'
 
 /**
- * Apply for time off (Employee). Supports file attachment via FormData.
+ * Apply for time off (Employee or Admin on behalf). Supports file attachment via FormData.
  */
-export async function applyLeave({ leaveType, startDate, endDate, remarks, hasAttachment, attachment }, role = 'Employee') {
+export async function applyLeave({ leaveType, startDate, endDate, remarks, hasAttachment, attachment, targetUserId, targetUserName }, role = 'Employee') {
   const formData = new FormData()
   formData.append('leaveType', leaveType)
   formData.append('startDate', startDate)
   formData.append('endDate', endDate)
   formData.append('remarks', remarks || '')
   formData.append('hasAttachment', hasAttachment ? 'true' : 'false')
+  if (targetUserId) formData.append('targetUserId', targetUserId)
+  if (targetUserName) formData.append('targetUserName', targetUserName)
   if (attachment) {
     formData.append('attachment', attachment)
   }
@@ -23,6 +25,14 @@ export async function applyLeave({ leaveType, startDate, endDate, remarks, hasAt
     method: 'POST',
     body: formData,
   })
+  return res.json()
+}
+
+/**
+ * Fetch company public holidays.
+ */
+export async function fetchPublicHolidays() {
+  const res = await fetch(`${BASE}/holidays`)
   return res.json()
 }
 

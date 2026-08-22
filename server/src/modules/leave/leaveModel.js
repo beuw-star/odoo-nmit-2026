@@ -148,18 +148,17 @@ for (const emp of EMPLOYEES) {
 // LEAVE FUNCTIONS
 // ============================================
 
-/** Calculate business days between two dates (inclusive) */
+/** Calculate inclusive days between two dates */
 function calculateDuration(startDate, endDate) {
-  const start = new Date(startDate)
-  const end = new Date(endDate)
-  let count = 0
-  const current = new Date(start)
-  while (current <= end) {
-    const day = current.getDay()
-    if (day !== 0 && day !== 6) count++ // Skip weekends
-    current.setDate(current.getDate() + 1)
-  }
-  return count || 1
+  if (!startDate || !endDate) return 1
+  const [sY, sM, sD] = startDate.split('-').map(Number)
+  const [eY, eM, eD] = endDate.split('-').map(Number)
+  const start = new Date(sY, sM - 1, sD)
+  const end = new Date(eY, eM - 1, eD)
+  if (end < start) return 1
+  const diffTime = end.getTime() - start.getTime()
+  const days = Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1
+  return Math.max(1, days)
 }
 
 export function createLeave({ userId, userName, leaveType, startDate, endDate, remarks, hasAttachment, attachmentPath }) {
@@ -290,4 +289,21 @@ export function checkBalance(userId, leaveType, days) {
   return { available: remaining >= days, remaining }
 }
 
+const publicHolidays = [
+  { date: `${year}-01-01`, name: "New Year's Day" },
+  { date: `${year}-01-26`, name: 'Republic Day' },
+  { date: `${year}-03-25`, name: 'Holi' },
+  { date: `${year}-04-14`, name: 'Ambedkar Jayanti' },
+  { date: `${year}-05-01`, name: 'Labour Day' },
+  { date: `${year}-08-15`, name: 'Independence Day' },
+  { date: `${year}-10-02`, name: 'Gandhi Jayanti' },
+  { date: `${year}-11-01`, name: 'Diwali' },
+  { date: `${year}-12-25`, name: 'Christmas Day' },
+]
+
+export function getPublicHolidays() {
+  return publicHolidays
+}
+
 export { VALID_LEAVE_TYPES, VALID_STATUSES, calculateDuration }
+

@@ -17,16 +17,29 @@ import {
   deductAllocation,
   checkBalance,
   calculateDuration,
+  getPublicHolidays,
   VALID_LEAVE_TYPES,
 } from './leaveModel.js'
 import { sendSuccess, sendError } from '../../utils/response.js'
+
+/**
+ * GET /api/leaves/holidays
+ * Fetch list of official company/public holidays.
+ */
+export function fetchPublicHolidays(_req, res) {
+  const holidays = getPublicHolidays()
+  return sendSuccess(res, holidays, 'Public holidays fetched successfully.')
+}
 
 /**
  * POST /api/leaves/
  * Employee applies for time off. Validates against available balance.
  */
 export function applyLeave(req, res) {
-  const { leaveType, startDate, endDate, remarks, hasAttachment } = req.body
+  const { leaveType, startDate, endDate, remarks, hasAttachment, targetUserId, targetUserName } = req.body
+
+  const effectiveUserId = (req.user?.role === 'Admin' && targetUserId) ? targetUserId : (req.user?.id || 'emp-001')
+  const effectiveUserName = (req.user?.role === 'Admin' && targetUserName) ? targetUserName : (req.user?.name || req.user?.email || 'Employee')
 
   // Validation
   if (!leaveType || !startDate || !endDate) {
@@ -45,7 +58,7 @@ export function applyLeave(req, res) {
   const duration = calculateDuration(startDate, endDate)
 
   // Check balance (skip for Unpaid)
-  const balance = checkBalance(req.user.id, leaveType, duration)
+  const balance = checkBalance(effectiveUserId, leaveType, duration)
   if (!balance.available) {
     return sendError(
       res,
@@ -61,8 +74,8 @@ export function applyLeave(req, res) {
   }
 
   const leave = createLeave({
-    userId: req.user.id,
-    userName: req.user.name,
+    userId: effectiveUserId,
+    userName: effectiveUserName,
     leaveType,
     startDate,
     endDate,
