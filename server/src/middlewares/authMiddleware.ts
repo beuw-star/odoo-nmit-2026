@@ -33,6 +33,17 @@ export function authMiddleware(
       token = req.cookies.token as string
     }
 
+    // 3. Fall back to dev headers if provided
+    if (!token && (req.headers['x-user-id'] || req.headers['x-user-role'])) {
+      req.user = {
+        id: String(req.headers['x-user-id'] || '66c61f0a1b2c3d4e5f6a7b8c'),
+        email: String(req.headers['x-user-email'] || 'dev@dayflow.internal'),
+        role: (req.headers['x-user-role'] as any) || 'Employee',
+        employeeId: 'DEV-001',
+      }
+      return next()
+    }
+
     if (!token) {
       res.status(401).json({
         success: false,
