@@ -22,7 +22,7 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" width="64" height="64" />
         </div>
         <div>
-          <h1>Vite + React + Node.js</h1>
+          <h1>Vite</h1>
           <p>
             Frontend on Vite. API on Express. Edit <code>src/App.jsx</code> or{' '}
             <code>server/index.js</code>.
