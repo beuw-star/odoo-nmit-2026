@@ -3,6 +3,7 @@
    ============================================= */
 
 :root {
+<<<<<<< HEAD
   --color-bg: #0f1117;
   --color-surface: #1a1d27;
   --color-surface-hover: #22263a;
@@ -12,6 +13,17 @@
   --color-primary: #8b5cf6;
   --color-primary-hover: #9f75ff;
   --color-primary-glow: rgba(139, 92, 246, 0.25);
+=======
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-border: var(--color-border);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-glow: var(--color-primary-glow);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   --color-paid: #38bdf8;
   --color-paid-bg: rgba(56, 189, 248, 0.12);
   --color-sick: #f43f5e;
@@ -22,6 +34,7 @@
   --color-success-bg: rgba(16, 185, 129, 0.15);
   --color-danger: #ef4444;
   --color-danger-bg: rgba(239, 68, 68, 0.15);
+<<<<<<< HEAD
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -30,13 +43,29 @@
   --shadow-modal: 0 12px 48px rgba(0, 0, 0, 0.7);
   --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+=======
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-card: var(--shadow-card);
+  --shadow-modal: var(--shadow-modal);
+  --transition: var(--transition);
+  --font-family: var(--font-family);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 /* ---------- Time Off Main Layout ---------- */
 .timeoff-container {
+<<<<<<< HEAD
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1.75rem;
+=======
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 0;
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 /* ---------- Admin Top Tabs ---------- */

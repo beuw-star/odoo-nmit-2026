@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* =============================================
    Dayflow HRMS — App Layout & Sidebar
    ============================================= */
@@ -45,6 +46,19 @@ body {
 }
 
 /* ---------- Sidebar ---------- */
+=======
+/* ==========================================================================
+   Dayflow HRMS — App Layout & Sidebar Navigation
+   ========================================================================== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────────────── */
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 .sidebar {
   width: var(--sidebar-width);
   background: var(--color-surface);
@@ -56,26 +70,42 @@ body {
   left: 0;
   bottom: 0;
   z-index: 100;
+<<<<<<< HEAD
+=======
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.25);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 .sidebar__brand {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+<<<<<<< HEAD
   padding: 1.5rem;
+=======
+  padding: 1.25rem 1.5rem;
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   border-bottom: 1px solid var(--color-border);
 }
 
 .sidebar__logo {
+<<<<<<< HEAD
   width: 38px;
   height: 38px;
   border-radius: 10px;
   background: linear-gradient(135deg, #6c5ce7, #a855f7);
+=======
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--accent-grad);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   font-weight: 800;
+<<<<<<< HEAD
   font-size: 0.9rem;
   flex-shrink: 0;
 }
@@ -85,29 +115,59 @@ body {
   font-weight: 700;
   color: var(--color-text);
   letter-spacing: -0.02em;
+=======
+  font-size: 0.875rem;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+}
+
+.sidebar__brand-text {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-h);
+  letter-spacing: -0.025em;
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 .sidebar__nav {
   flex: 1;
+<<<<<<< HEAD
   padding: 1rem 0.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+=======
+  padding: 1rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   overflow-y: auto;
 }
 
 .sidebar__section-label {
+<<<<<<< HEAD
   font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-text-muted);
   padding: 1rem 0.75rem 0.4rem;
+=======
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  padding: 0.85rem 0.75rem 0.35rem;
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 .sidebar__link {
   display: flex;
   align-items: center;
+<<<<<<< HEAD
   gap: 0.65rem;
   padding: 0.65rem 0.75rem;
   border-radius: 8px;
@@ -116,20 +176,52 @@ body {
   font-size: 0.9rem;
   font-weight: 500;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+=======
+  gap: 0.75rem;
+  padding: 0.625rem 0.85rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 .sidebar__link:hover {
   background: var(--color-surface-hover);
+<<<<<<< HEAD
   color: var(--color-text);
+=======
+  color: var(--text-h);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 .sidebar__link--active {
   background: var(--color-primary-glow);
+<<<<<<< HEAD
   color: var(--color-primary-hover);
+=======
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+.sidebar__link--active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-primary);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 .sidebar__link-icon {
   font-size: 1.1rem;
+<<<<<<< HEAD
   width: 24px;
   text-align: center;
 }
@@ -137,11 +229,24 @@ body {
 .sidebar__footer {
   padding: 1rem 1rem;
   border-top: 1px solid var(--color-border);
+=======
+  width: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar__footer {
+  padding: 1.15rem;
+  border-top: 1px solid var(--color-border);
+  background: rgba(0, 0, 0, 0.15);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 .sidebar__user {
   display: flex;
   align-items: center;
+<<<<<<< HEAD
   gap: 0.65rem;
 }
 
@@ -150,11 +255,22 @@ body {
   height: 36px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-primary), #a855f7);
+=======
+  gap: 0.75rem;
+}
+
+.sidebar__user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  background: var(--accent-grad);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   font-weight: 700;
+<<<<<<< HEAD
   font-size: 0.8rem;
   flex-shrink: 0;
 }
@@ -163,19 +279,41 @@ body {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--color-text);
+=======
+  font-size: 0.8125rem;
+  flex-shrink: 0;
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+}
+
+.sidebar__user-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-h);
+  line-height: 1.2;
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 .sidebar__user-role {
   font-size: 0.75rem;
+<<<<<<< HEAD
   color: var(--color-text-muted);
 }
 
 /* ---------- Main Content ---------- */
+=======
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Main Content Area ────────────────────────────────────────────────────── */
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 .main-content {
   flex: 1;
   margin-left: var(--sidebar-width);
   min-height: 100vh;
   background: var(--color-bg);
+<<<<<<< HEAD
 }
 
 /* ---------- Responsive ---------- */
@@ -183,6 +321,16 @@ body {
   .sidebar {
     width: 60px;
     overflow: hidden;
+=======
+  padding: 2.25rem 2.75rem;
+  max-width: calc(100vw - var(--sidebar-width));
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 68px;
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   }
 
   .sidebar__brand-text,
@@ -201,8 +349,21 @@ body {
     width: auto;
   }
 
+<<<<<<< HEAD
   .main-content {
     margin-left: 60px;
   }
 }
 /* App.css — cleared. All styles are in index.css and feature CSS files. */
+=======
+  .sidebar__footer {
+    padding: 0.75rem;
+  }
+
+  .main-content {
+    margin-left: 68px;
+    padding: 1.5rem;
+    max-width: calc(100vw - 68px);
+  }
+}
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812

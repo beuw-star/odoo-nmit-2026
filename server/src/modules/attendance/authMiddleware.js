@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /**
  * authMiddleware.js — DEV STUB
  *
@@ -43,13 +44,22 @@ export function authMiddleware(req, res, next) {
   req.user = { id, email: email ?? '', role }
   next()
 }
+=======
+import { authMiddleware } from '../../middlewares/authMiddleware.js'
+
+export { authMiddleware }
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 
 /**
  * adminMiddleware — must be used AFTER authMiddleware in the middleware chain.
  * Restricts access to Admin and HR Officer roles only.
  */
 export function adminMiddleware(req, res, next) {
+<<<<<<< HEAD
   if (req.user?.role !== 'Admin') {
+=======
+  if (req.user?.role !== 'Admin' && req.user?.role !== 'HR') {
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
     return res.status(403).json({
       success: false,
       data: null,

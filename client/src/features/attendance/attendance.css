@@ -8,6 +8,7 @@
 
 /* ─── Design Tokens ─────────────────────────────────────────────────────────── */
 :root {
+<<<<<<< HEAD
   --att-font:         'Inter', system-ui, sans-serif;
   --att-mono:         'JetBrains Mono', monospace;
 
@@ -37,6 +38,37 @@
   --att-radius:    16px;
   --att-radius-sm: 8px;
   --att-transition: 0.2s ease;
+=======
+  --att-font:         var(--font-family);
+  --att-mono:         var(--font-mono);
+
+  /* Surface */
+  --att-bg:           var(--color-bg);
+  --att-card-bg:      var(--color-surface);
+  --att-card-border:  var(--color-border);
+  --att-card-shadow:  var(--shadow-card);
+
+  /* Text */
+  --att-text-primary:   var(--text-h);
+  --att-text-secondary: var(--text-secondary);
+  --att-text-muted:     var(--text-muted);
+
+  /* Status colours */
+  --clr-present:  #34d399;
+  --clr-absent:   #f87171;
+  --clr-halfday:  #fbbf24;
+  --clr-leave:    #38bdf8;
+  --clr-muted:    var(--text-muted);
+
+  /* Accent */
+  --att-accent:        var(--color-primary);
+  --att-accent-hover:  var(--color-primary-hover);
+  --att-accent-glow:   var(--color-primary-glow);
+
+  --att-radius:    var(--radius-lg);
+  --att-radius-sm: var(--radius-md);
+  --att-transition: var(--transition);
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 }
 
 /* ─── Card ───────────────────────────────────────────────────────────────────  */

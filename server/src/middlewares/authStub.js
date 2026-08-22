@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /**
  * Auth Stub Middleware
  *
@@ -9,6 +10,11 @@
  *
  * Admin test user: userId 'admin-001', role 'Admin'
  */
+=======
+import jwt from 'jsonwebtoken'
+
+const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_change_me_at_least_64_chars'
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 
 const MOCK_USERS = {
   Admin: { id: 'admin-001', name: 'Admin User', role: 'Admin' },
@@ -16,6 +22,28 @@ const MOCK_USERS = {
 }
 
 export function authStub(req, _res, next) {
+<<<<<<< HEAD
+=======
+  let token = null
+  const authHeader = req.headers.authorization
+  if (authHeader?.startsWith('Bearer ')) {
+    token = authHeader.split(' ')[1]
+  }
+  if (!token && req.cookies?.token) {
+    token = req.cookies.token
+  }
+
+  if (token) {
+    try {
+      const decoded = jwt.verify(token, JWT_SECRET)
+      req.user = decoded
+      return next()
+    } catch {
+      // ignore and fall back to header/query role
+    }
+  }
+
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   const role = req.query.role || req.headers['x-user-role'] || 'Employee'
   req.user = MOCK_USERS[role] || MOCK_USERS.Employee
   next()

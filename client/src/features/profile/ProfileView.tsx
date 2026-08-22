@@ -20,12 +20,21 @@ type ProfileViewProps = {
 }
 
 const TABS: { key: TabKey; label: string }[] = [
+<<<<<<< HEAD
   ['personal', 'Personal Details'],
   ['job', 'Job Details'],
   ['salary', 'Salary Structure'],
   ['documents', 'Documents'],
   ['photo', 'Profile Picture'],
 ].map(([key, label]) => ({ key: key as TabKey, label }))
+=======
+  { key: 'personal', label: 'Personal Details' },
+  { key: 'job', label: 'Job Details' },
+  { key: 'salary', label: 'Salary Structure' },
+  { key: 'documents', label: 'Documents' },
+  { key: 'photo', label: 'Profile Picture' },
+]
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 
 function Field({ label, value }: { label: string; value?: string }) {
   return (
@@ -49,6 +58,26 @@ export function ProfileView({
   const [tab, setTab] = useState<TabKey>('personal')
   const [modalOpen, setModalOpen] = useState(false)
 
+<<<<<<< HEAD
+=======
+  const loadProfile = () => {
+    setLoading(true)
+    setError('')
+    fetchMyProfile()
+      .then((res) => {
+        if (res?.data) {
+          setProfile(res.data)
+        }
+      })
+      .catch((err) => {
+        setError(err.message || 'Failed to load profile')
+      })
+      .finally(() => {
+        setLoading(false)
+      })
+  }
+
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   useEffect(() => {
     if (initialProfile) {
       setProfile(initialProfile)
@@ -56,6 +85,7 @@ export function ProfileView({
       return
     }
 
+<<<<<<< HEAD
     let cancelled = false
     fetchMyProfile()
       .then((res) => {
@@ -73,6 +103,9 @@ export function ProfileView({
     return () => {
       cancelled = true
     }
+=======
+    loadProfile()
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   }, [initialProfile])
 
   const name = getFullName(profile)
@@ -80,6 +113,10 @@ export function ProfileView({
   const initials = name
     ? name
         .split(' ')
+<<<<<<< HEAD
+=======
+        .filter(Boolean)
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
         .map((part) => part[0])
         .join('')
         .slice(0, 2)
@@ -151,23 +188,43 @@ export function ProfileView({
 
   if (loading) {
     return (
+<<<<<<< HEAD
       <section className="profile-view" style={{ padding: '2rem' }}>
         <p style={{ color: 'var(--text-secondary)' }}>Loading employee profile...</p>
+=======
+      <section className="profile-shell" style={{ padding: '2rem' }}>
+        <p style={{ color: 'var(--text-secondary, #94a3b8)' }}>⏳ Loading employee profile...</p>
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
       </section>
     )
   }
 
   if (error && !profile) {
     return (
+<<<<<<< HEAD
       <section className="profile-view" style={{ padding: '2rem' }}>
         <div style={{ color: 'var(--danger)', marginBottom: '1rem' }}>
           <strong>Error:</strong> {error}
         </div>
+=======
+      <section className="profile-shell" style={{ padding: '2rem' }}>
+        <div className="banner error" style={{ marginBottom: '1rem' }}>
+          <strong>Error:</strong> {error}
+        </div>
+        <button
+          className="btn primary"
+          type="button"
+          onClick={loadProfile}
+        >
+          🔄 Retry Loading Profile
+        </button>
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
       </section>
     )
   }
 
   return (
+<<<<<<< HEAD
     <section className="profile-view">
       <header className="profile-header">
         <div className="profile-avatar">
@@ -189,12 +246,40 @@ export function ProfileView({
           <p style={{ marginTop: '0.25rem', fontSize: '0.875rem' }}>
             Employee ID: <strong>{employeeId || '—'}</strong>
           </p>
+=======
+    <section className="profile-shell">
+      <header className="profile-header">
+        <div className="profile-summary">
+          <div className="avatar">
+            {photo ? (
+              <img src={photo} alt={name} />
+            ) : (
+              <span>{initials}</span>
+            )}
+          </div>
+          <div>
+            <h2>{name || 'Employee Profile'}</h2>
+            <p className="muted">
+              {profile?.jobDetails?.designation || 'Designation pending'}
+              {profile?.jobDetails?.department
+                ? ` · ${profile.jobDetails.department}`
+                : ''}
+            </p>
+            <p style={{ marginTop: '0.25rem', fontSize: '0.875rem' }}>
+              Employee ID: <strong>{employeeId || '—'}</strong>
+            </p>
+          </div>
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
         </div>
 
         <div className="profile-actions">
           <button
             type="button"
+<<<<<<< HEAD
             className="btn btn-primary"
+=======
+            className="btn primary"
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
             onClick={handleEditClick}
           >
             ✏️ Edit Profile
@@ -202,7 +287,11 @@ export function ProfileView({
         </div>
       </header>
 
+<<<<<<< HEAD
       <nav className="profile-tabs" aria-label="Profile sections">
+=======
+      <nav className="tabs" aria-label="Profile sections">
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
         {TABS.map((t) => (
           <button
             key={t.key}
@@ -220,7 +309,11 @@ export function ProfileView({
 
       <div className="profile-body">
         {tab === 'personal' && (
+<<<<<<< HEAD
           <div className="profile-grid">
+=======
+          <div className="section-grid">
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
             {personal.map(([k, v]) => (
               <Field key={k} label={k!} value={v} />
             ))}
@@ -228,7 +321,11 @@ export function ProfileView({
         )}
 
         {tab === 'job' && (
+<<<<<<< HEAD
           <div className="profile-grid">
+=======
+          <div className="section-grid">
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
             {job.map(([k, v]) => (
               <Field key={k} label={k!} value={v} />
             ))}
@@ -245,14 +342,28 @@ export function ProfileView({
                   background: 'rgba(255,255,255,0.05)',
                   borderRadius: '6px',
                   fontSize: '0.875rem',
+<<<<<<< HEAD
                   color: 'var(--text-secondary)',
+=======
+                  color: 'var(--text-secondary, #94a3b8)',
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
                 }}
               >
                 🔒 Salary structure is read-only for employees. Contact HR or
                 Finance to request adjustments.
               </div>
             )}
+<<<<<<< HEAD
             <div className="profile-grid">
+=======
+            <div className="net-pay-card">
+              <div>
+                <div className="net-label">Estimated Monthly Net Pay</div>
+                <div className="net-amount">{formatMoney(netPay)}</div>
+              </div>
+            </div>
+            <div className="section-grid">
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
               {salary.map(([k, v]) => (
                 <Field key={k} label={k!} value={v} />
               ))}
@@ -263,6 +374,7 @@ export function ProfileView({
         {tab === 'documents' && (
           <div>
             {docCount === 0 ? (
+<<<<<<< HEAD
               <p style={{ color: 'var(--text-secondary)' }}>
                 No documents uploaded yet.
               </p>
@@ -271,13 +383,34 @@ export function ProfileView({
                 {profile?.documents.map((doc, idx) => (
                   <li key={idx} className="profile-doc-item">
                     <span>📄 {doc.title}</span>
+=======
+              <p style={{ color: 'var(--text-secondary, #94a3b8)' }}>
+                No documents uploaded yet.
+              </p>
+            ) : (
+              <ul className="doc-list">
+                {profile?.documents?.map((doc, idx) => (
+                  <li key={idx} className="doc-item">
+                    <div className="doc-item-info">
+                      <strong>📄 {doc.title}</strong>
+                      {doc.uploadedAt ? (
+                        <small>Uploaded {new Date(doc.uploadedAt).toLocaleDateString()}</small>
+                      ) : null}
+                    </div>
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
                     <a
                       href={doc.fileUrl}
                       target="_blank"
                       rel="noreferrer"
+<<<<<<< HEAD
                       className="btn btn-sm btn-secondary"
                     >
                       View
+=======
+                      className="doc-link"
+                    >
+                      View ↗
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
                     </a>
                   </li>
                 ))}
@@ -301,8 +434,13 @@ export function ProfileView({
                 }}
               />
             ) : (
+<<<<<<< HEAD
               <p style={{ color: 'var(--text-secondary)' }}>
                 No custom profile photo set.
+=======
+              <p style={{ color: 'var(--text-secondary, #94a3b8)' }}>
+                No custom profile photo set. Click &ldquo;Edit Profile&rdquo; to add a picture URL.
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
               </p>
             )}
           </div>

@@ -55,6 +55,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Bootstrap: check if there's an active session on mount
   useEffect(() => {
+<<<<<<< HEAD
+=======
+    const savedToken = localStorage.getItem('token')
+    if (savedToken) {
+      api.defaults.headers.common['Authorization'] = `Bearer ${savedToken}`
+    }
+
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
     api
       .get<{ success: boolean; data: AuthUser }>('/auth/me')
       .then((res) => {
@@ -62,6 +70,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => {
         // Not authenticated — silently clear state
+<<<<<<< HEAD
+=======
+        localStorage.removeItem('token')
+        delete api.defaults.headers.common['Authorization']
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
         setUser(null)
       })
       .finally(() => setIsLoading(false))
@@ -73,8 +86,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       payload,
     )
     const { token, ...userData } = res.data.data
+<<<<<<< HEAD
     // Store token in memory for Bearer-based requests if needed
     if (token) {
+=======
+    // Store token in memory & localStorage for requests
+    if (token) {
+      localStorage.setItem('token', token)
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
       api.defaults.headers.common['Authorization'] = `Bearer ${token}`
     }
     setUser(userData)
@@ -92,9 +111,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   const logout = useCallback(async (): Promise<void> => {
+<<<<<<< HEAD
     await api.post('/auth/logout')
     delete api.defaults.headers.common['Authorization']
     setUser(null)
+=======
+    try {
+      await api.post('/auth/logout')
+    } catch {
+      // Ignore network errors on logout
+    } finally {
+      localStorage.removeItem('token')
+      delete api.defaults.headers.common['Authorization']
+      setUser(null)
+    }
+>>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   }, [])
 
   return (
