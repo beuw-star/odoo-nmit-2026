@@ -10,6 +10,9 @@
     "install:all": "npm install --prefix client && npm install --prefix server"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1"
+    "concurrently": "^9.2.4"
+  },
+  "dependencies": {
+    "rxjs": "^7.8.2"
   }
 }
