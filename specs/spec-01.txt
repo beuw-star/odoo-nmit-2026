@@ -1,0 +1,54 @@
+ Git Workflow & Collaboration Rules
+ * Branching Model:
+   * main / production: Protected branch; only deployable, tested code.
+   * dev / staging: Integration branch where all team members merge their features.
+   * feature/*: Individual feature branches branched off dev.
+
+
+Our Task is to create:
+Leave & Payroll Management
+ * Backend:
+   * Implement Leave model (user_id, leave_type: Paid, Sick, Unpaid, date_range, remarks, status: Pending/Approved/Rejected, admin_comments).
+   * Implement Payroll model (user_id, salary_structure, allowances, deductions).
+   * Build Leave endpoints: apply leave, admin approval/rejection with comments, and sync with employee records.
+   * Build Payroll endpoints: read-only endpoint for employees, full CRUD/update endpoints for Admin/HR.
+ * Frontend:
+   * Build Leave Application modal/form (type selector, date picker, remarks).
+   * Build Admin Leave Approval dashboard with accept/reject buttons and comment input.
+   * Build read-only Salary/Payroll breakdown card for employees and editable salary structure table for Admins.
+ * Git Branch: feature/leaves-and-payroll
+
+ Leave & Payroll Management
+> Role & Goal: You are a full-stack MERN engineer. Your task is to build the Leave/Time-Off and Payroll/Salary management modules for Dayflow HRMS.
+> Context & Requirements:
+>  * Implement the Leave application feature allowing employees to choose leave types (Paid, Sick, Unpaid), date ranges, and remarks, initializing states as Pending.
+>  * Implement the Admin leave approval interface allowing Admins to view all requests, approve/reject them, add comments, and instantly sync changes to employee records.
+>  * Build the Payroll feature with a read-only employee view for salary structures and a dedicated Admin control panel to view all employee payrolls and update salary structures.
+>  * Build corresponding React forms, modals, and tables for handling leave applications, administrative approvals, and salary breakdowns.
+>    Deliverables: Leave/Payroll backend models, approval workflow logic, admin review dashboard, and employee-facing read-only panels.
+>
+
+Leave & Time-Off Management 
+3.5.1 Apply for Leave Employee 
+● Employees can: 
+○ Select leave type Paid, Sick, Unpaid
+○ Choose date range 
+○ Add remarks 
+● Leave request status: 
+○ Pending 
+○ Approved 
+○ Rejected 
+3.5.2 Leave Approval Admin/HR 
+● Admin can: 
+○ View all leave requests 
+○ Approve or reject requests 
+○ Add comments 
+● Changes reflect immediately in employee records. 
+3.6 Payroll/Salary Management 
+3.6.1 Employee Payroll View 
+● Payroll data is read-only for employees. 
+3.6.2 Admin Payroll Control 
+● Admin can: 
+○ View payroll of all employees 
+○ Update salary structure 
+○ Ensure payroll accuracy
