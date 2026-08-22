@@ -7,6 +7,7 @@ const authRouter = Router()
 
 const signupValidation = [
   body('employeeId')
+    .if(body('role').not().equals('Admin'))
     .trim()
     .notEmpty()
     .withMessage('Employee ID is required')

@@ -21,6 +21,7 @@ import {
   VALID_LEAVE_TYPES,
 } from './leaveModel.js'
 import { sendSuccess, sendError } from '../../utils/response.js'
+import EmployeeProfile from '../employee/employee.model.js'
 
 /**
  * GET /api/leaves/holidays
@@ -35,11 +36,25 @@ export function fetchPublicHolidays(_req, res) {
  * POST /api/leaves/
  * Employee applies for time off. Validates against available balance.
  */
-export function applyLeave(req, res) {
+export async function applyLeave(req, res) {
   const { leaveType, startDate, endDate, remarks, hasAttachment, targetUserId, targetUserName } = req.body
 
   const effectiveUserId = (req.user?.role === 'Admin' && targetUserId) ? targetUserId : (req.user?.id || 'emp-001')
-  const effectiveUserName = (req.user?.role === 'Admin' && targetUserName) ? targetUserName : (req.user?.name || req.user?.email || 'Employee')
+  let effectiveUserName = (req.user?.role === 'Admin' && targetUserName) ? targetUserName : (req.user?.name || req.user?.email || 'Employee')
+
+  if (req.user?.id && (!effectiveUserName || effectiveUserName === 'Employee' || effectiveUserName === 'Unknown')) {
+    try {
+      const profile = await EmployeeProfile.findOne({ userId: req.user.id })
+      if (profile && profile.personalDetails) {
+        const { firstName, lastName } = profile.personalDetails
+        if (firstName || lastName) {
+          effectiveUserName = `${firstName || ''} ${lastName || ''}`.trim()
+        }
+      }
+    } catch (err) {
+      console.error('Error fetching employee profile:', err)
+    }
+  }
 
   // Validation
   if (!leaveType || !startDate || !endDate) {
@@ -67,7 +82,6 @@ export function applyLeave(req, res) {
     )
   }
 
-  // Handle file attachment
   let attachmentPath = ''
   if (req.file) {
     attachmentPath = `/uploads/${req.file.filename}`

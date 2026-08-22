@@ -190,26 +190,28 @@ export default function SignUpPage() {
                 placeholder="Create a strong password"
 =======
           {/* Employee ID */}
-          <div className="auth-form-group">
-            <label htmlFor="signup-employee-id" className="auth-label">
-              Employee ID
-            </label>
-            <div className="auth-input-wrapper">
-              <span className="auth-input-icon">🪪</span>
-              <input
-                id="signup-employee-id"
-                type="text"
-                className={`auth-input ${getFieldError('employeeId') ? 'auth-input--error' : ''}`}
-                placeholder="e.g. EMP-009"
-                value={formData.employeeId}
-                onChange={(e) => setFormData((f) => ({ ...f, employeeId: e.target.value }))}
-                required
-              />
+          {formData.role !== 'Admin' && (
+            <div className="auth-form-group">
+              <label htmlFor="signup-employee-id" className="auth-label">
+                Employee ID
+              </label>
+              <div className="auth-input-wrapper">
+                <span className="auth-input-icon">🪪</span>
+                <input
+                  id="signup-employee-id"
+                  type="text"
+                  className={`auth-input ${getFieldError('employeeId') ? 'auth-input--error' : ''}`}
+                  placeholder="e.g. EMP-009"
+                  value={formData.employeeId}
+                  onChange={(e) => setFormData((f) => ({ ...f, employeeId: e.target.value }))}
+                  required
+                />
+              </div>
+              {getFieldError('employeeId') && (
+                <p className="auth-field-error" id="signup-employee-id-error">{getFieldError('employeeId')}</p>
+              )}
             </div>
-            {getFieldError('employeeId') && (
-              <p className="auth-field-error" id="signup-employee-id-error">{getFieldError('employeeId')}</p>
-            )}
-          </div>
+          )}
 
           {/* Email Address */}
           <div className="auth-form-group">

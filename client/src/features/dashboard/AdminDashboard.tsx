@@ -6,6 +6,7 @@ import { ProfileView } from '../profile/ProfileView'
 import {
   getFullName,
   getUserId,
+  getEmployeeId,
   type AuthUser,
   type EmployeeProfile,
   type PaginationMeta,
@@ -110,6 +111,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
     return items.filter(
       (item) =>
         getFullName(item).toLowerCase().includes(q) ||
+        getEmployeeId(item).toLowerCase().includes(q) ||
         item.jobDetails?.designation?.toLowerCase().includes(q) ||
         item.jobDetails?.department?.toLowerCase().includes(q),
     )
@@ -150,7 +152,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
         <input
           type="search"
           id="employee-search"
-          placeholder="🔍  Search name, department, designation, phone…"
+          placeholder="🔍  Search by Emp ID, Name, Dept…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           aria-label="Search employees"
@@ -165,7 +167,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
             <option value="">Quick-switch employee…</option>
             {items.map((item) => (
               <option key={getUserId(item)} value={getUserId(item)}>
-                {getFullName(item)} — {item.jobDetails?.designation || 'No role'}
+                {getEmployeeId(item)} — {getFullName(item)}
               </option>
             ))}
           </select>
@@ -185,6 +187,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
         <table className="directory" id="employee-directory">
           <thead>
             <tr>
+              <th>Emp ID</th>
               <th>Name</th>
               <th>Designation</th>
               <th>Department</th>
@@ -209,6 +212,11 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
                     className={id === selectedId ? 'active' : ''}
                     onClick={() => selectEmployee(item)}
                   >
+                    <td>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85em', color: 'var(--text-muted)' }}>
+                        {getEmployeeId(item)}
+                      </span>
+                    </td>
                     <td>
                       <strong style={{ color: 'var(--text-h)', fontWeight: 600 }}>
                         {getFullName(item)}

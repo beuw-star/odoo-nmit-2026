@@ -2,6 +2,7 @@ import mongoose from 'mongoose'
 import { getAuthUser } from './employee.auth.js'
 import { EmployeeProfile } from './employee.model.js'
 import { sendError, sendSuccess } from './employee.response.js'
+import { User } from '../auth/user.model.js'
 
 const FORBIDDEN_EMPLOYEE_KEYS = [
   'jobDetails',
@@ -101,12 +102,20 @@ export async function getAll(req, res) {
 
     if (search) {
       const regex = new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+
+      const matchedUsers = await User.find({
+        $or: [{ email: regex }, { employeeId: regex }]
+      }).select('_id')
+
+      const matchedUserIds = matchedUsers.map(u => u._id)
+
       filter.$or = [
         { 'personalDetails.firstName': regex },
         { 'personalDetails.lastName': regex },
         { 'jobDetails.department': regex },
         { 'jobDetails.designation': regex },
         { 'contactInfo.phone': regex },
+        { userId: { $in: matchedUserIds } }
       ]
     }
 
