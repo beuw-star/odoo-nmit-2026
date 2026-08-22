@@ -3,48 +3,50 @@ import cors from 'cors'
 import express from 'express'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { authStub } from './src/middlewares/authStub.js'
-import leaveRouter from './src/modules/leave/leaveRoutes.js'
-import payrollRouter from './src/modules/payroll/payrollRoutes.js'
-import { attendanceRouter } from './src/modules/attendance/index.js'
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
 import mongoose from 'mongoose'
 
-// ── Models & Modules ────────────────────────────────────────────────────────
+// ── Models (register before routes use them) ────────────────────────────────
 import './src/models/user.model.js'
-import { attendanceRouter } from './src/modules/attendance/index.js'
-import { authMiddleware } from './src/modules/attendance/authMiddleware.js'
-import { employeeRouter } from './src/modules/employee/index.js'
 
-// ── Database ───────────────────────────────────────────────────────────────
+// ── Middleware ─────────────────────────────────────────────────────────────
+import { authMiddleware } from './src/modules/attendance/authMiddleware.js'
+import { authStub } from './src/middlewares/authStub.js'
+
+// ── Module Routers ──────────────────────────────────────────────────────────
+import { attendanceRouter } from './src/modules/attendance/index.js'
+import { employeeRouter } from './src/modules/employee/index.js'
+import leaveRouter from './src/modules/leave/leaveRoutes.js'
+import payrollRouter from './src/modules/payroll/payrollRoutes.js'
+
+// ── Database ────────────────────────────────────────────────────────────────
 const MONGO_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/dayflow'
 
 mongoose
   .connect(MONGO_URI)
-  .then(() => console.log(`✓ MongoDB connected successfully → ${MONGO_URI}`))
-  .catch((err) => {
-    console.warn(
-      `⚠  MongoDB connection failed (${err.message}). Database operations will return errors until connected.`,
-    )
-  })
+  .then(() => console.log(`✓ MongoDB connected → ${MONGO_URI}`))
+  .catch((err) =>
+    console.warn(`⚠  MongoDB connection failed (${err.message}). Retrying...`),
+  )
+
+// ── Static paths ─────────────────────────────────────────────────────────────
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // ── App ────────────────────────────────────────────────────────────────────
 const app = express()
 const port = process.env.PORT || 3001
 
-app.use(cors())
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    credentials: true,
+  }),
+)
 app.use(express.json())
 
-// Serve uploaded files statically
+// Serve uploaded files (leave attachments, etc.)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 
-// Temporary auth stub — attaches mock user to req.user
-// Pass ?role=Admin or header x-user-role: Admin to test admin flows
-app.use(authStub)
-
-// Health check
-// Health — no auth required
+// ── Health Check ───────────────────────────────────────────────────────────
 app.get('/api/health', (_req, res) => {
   const states = ['disconnected', 'connected', 'connecting', 'disconnecting']
   res.json({
@@ -59,17 +61,16 @@ app.get('/api/health', (_req, res) => {
   })
 })
 
-// Module routes (decentralized per team rules)
-app.use('/api/leaves', leaveRouter)          // Person 4
-app.use('/api/payroll', payrollRouter)        // Person 4
-app.use('/api/attendance', attendanceRouter)  // Person 3
-// app.use('/api/auth', authRouter)           // Person 1
-// app.use('/api/employee', employeeRouter)   // Person 2
-// Employee routes — require authentication via authMiddleware
+// ── Routes ──────────────────────────────────────────────────────────────────
+// Employee module — uses authMiddleware (supports x-user-* dev headers)
 app.use('/api/employee', authMiddleware, employeeRouter)
 
-// Attendance routes — internal authMiddleware handling
+// Attendance module — uses attendanceRouter
 app.use('/api/attendance', attendanceRouter)
+
+// Leaves & Payroll modules — use authStub
+app.use('/api/leaves', authStub, leaveRouter)
+app.use('/api/payroll', authStub, payrollRouter)
 
 app.listen(port, () => {
   console.log(`✓ Server running at http://localhost:${port}`)

@@ -17,6 +17,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+}
 :root {
   /* Dayflow Brand Colors */
   --df-brand-50: #f5f3ff;
@@ -112,11 +113,6 @@ img {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #3a3e4f;
-  font-family: var(--font-sans);
-  background-color: var(--bg-base);
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 /* ─── Typography ─────────────────────────────────────────────────────────── */
