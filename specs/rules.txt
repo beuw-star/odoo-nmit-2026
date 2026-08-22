@@ -1,0 +1,40 @@
+To prevent code collisions and Git merge conflicts across the 4 developers, establish these architectural guardrails on Day 1:
+1. File & Directory Isolation
+Assign strict module ownership so developers never edit the same files simultaneously:
+ * Person 1: Owns server/src/modules/auth/, server/src/middlewares/, and client/src/features/auth/
+ * Person 2: Owns server/src/modules/employee/, client/src/features/dashboard/, and client/src/features/profile/
+ * Person 3: Owns server/src/modules/attendance/ and client/src/features/attendance/
+ * Person 4: Owns server/src/modules/leave/, server/src/modules/payroll/, client/src/features/leaves/, and client/src/features/payroll/
+2. Standardized Contract on Day 1 (No Central File Edits)
+Merge conflicts typically happen when developers simultaneously edit central routing or entry files (app.ts, App.tsx). Prevent this by establishing patterns early:
+ * Decentralized Route Registration: Each module exports its own Express router and React route bundle. The lead registers them once in the central router files:
+   // server/src/app.ts
+app.use('/api/auth', authRouter);
+app.use('/api/employee', employeeRouter);
+app.use('/api/attendance', attendanceRouter);
+app.use('/api/leaves', leaveRouter);
+app.use('/api/payroll', payrollRouter);
+
+ * Unified API Response Shape: Everyone adheres to a strict JSON response wrapper:
+   {
+  "success": true,
+  "data": {},
+  "message": "Operation successful"
+}
+
+ * Shared TypeScript Types: Place shared models (e.g., UserRole = 'Admin' | 'Employee') in shared/types.ts before feature development begins.
+3. MongoDB Schema Decoupling
+Avoid writing to a single monolithic user schema. Split data across dedicated collections linked by userId:
+ * Do not store attendance arrays or leave arrays inside the User document.
+ * Use referenced collections (Attendance.find({ userId }), Leave.find({ userId })).
+ * Person 1 creates the base User schema first and merges it into dev before others start querying it.
+4. Git Execution Rules
+ * Daily Syncing: Every developer must run git checkout dev && git pull && git checkout feature/<name> && git merge dev at the start of every workday.
+ * No Direct Commits: The dev branch must be protected on GitHub/GitLab. Merges require an approved Pull Request (PR).
+ * Package Management: Only Person 1 installs core root packages (e.g., Tailwind, Axios, Mongoose) during Day 1 setup to avoid package-lock.json merge conflicts.
+
+  Git Workflow & Collaboration Rules
+ * Branching Model:
+   * main / production: Protected branch; only deployable, tested code.
+   * dev / staging: Integration branch where all team members merge their features.
+   * feature/*: Individual feature branches branched off dev.

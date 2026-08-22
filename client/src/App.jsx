@@ -1,47 +1,66 @@
-import { useEffect, useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Routes, Route, NavLink, Navigate } from 'react-router-dom'
+import MyLeavesPage from './features/leaves/MyLeavesPage'
+import AdminLeaveApproval from './features/leaves/AdminLeaveApproval'
+import MyPayrollPage from './features/payroll/MyPayrollPage'
+import AdminPayrollPage from './features/payroll/AdminPayrollPage'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-  const [api, setApi] = useState({ status: 'loading' })
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((data) => setApi({ status: 'ok', data }))
-      .catch((error) => setApi({ status: 'error', error: error.message }))
-  }, [])
-
   return (
-    <>
-      <section id="center">
-        <div>
-          <img src={reactLogo} className="framework" alt="React logo" width="96" height="96" />
-          <img src={viteLogo} className="vite" alt="Vite logo" width="64" height="64" />
+    <div className="app-layout">
+      {/* Sidebar Navigation */}
+      <aside className="sidebar">
+        <div className="sidebar__brand">
+          <div className="sidebar__logo">DF</div>
+          <span className="sidebar__brand-text">Dayflow HR</span>
         </div>
-        <div>
-          <h1>Vite</h1>
-          <p>
-            Frontend on Vite. API on Express. Edit <code>src/App.jsx</code> or{' '}
-            <code>server/index.js</code>.
-          </p>
-          <p>
-            {api.status === 'loading' && 'Checking API…'}
-            {api.status === 'ok' && api.data.message}
-            {api.status === 'error' && `API error: ${api.error}`}
-          </p>
+
+        <nav className="sidebar__nav">
+          <span className="sidebar__section-label">Employee</span>
+          <NavLink to="/timeoff" className={({ isActive }) => `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`}>
+            <span className="sidebar__link-icon">🏖️</span>
+            Time Off
+          </NavLink>
+          <NavLink to="/payroll" className={({ isActive }) => `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`}>
+            <span className="sidebar__link-icon">💵</span>
+            Salary & Payslips
+          </NavLink>
+
+          <span className="sidebar__section-label">Admin / HR Officer</span>
+          <NavLink to="/admin/timeoff" className={({ isActive }) => `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`}>
+            <span className="sidebar__link-icon">⚡</span>
+            Time Off & Quotas
+          </NavLink>
+          <NavLink to="/admin/payroll" className={({ isActive }) => `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`}>
+            <span className="sidebar__link-icon">💰</span>
+            Payroll Control
+          </NavLink>
+        </nav>
+
+        <div className="sidebar__footer">
+          <div className="sidebar__user">
+            <div className="sidebar__user-avatar">JD</div>
+            <div>
+              <div className="sidebar__user-name">John Doe</div>
+              <div className="sidebar__user-role">Employee (emp-001)</div>
+            </div>
+          </div>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-    </>
+      </aside>
+
+      {/* Main Content */}
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Navigate to="/timeoff" replace />} />
+          <Route path="/timeoff" element={<MyLeavesPage />} />
+          <Route path="/leaves" element={<Navigate to="/timeoff" replace />} />
+          <Route path="/payroll" element={<MyPayrollPage />} />
+          <Route path="/admin/timeoff" element={<AdminLeaveApproval />} />
+          <Route path="/admin/leaves" element={<Navigate to="/admin/timeoff" replace />} />
+          <Route path="/admin/payroll" element={<AdminPayrollPage />} />
+        </Routes>
+      </main>
+    </div>
   )
 }
 
