@@ -1,48 +1,16 @@
-import { useEffect, useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import './index.css'
+import { DayflowShell } from './features/DayflowShell'
 
+/**
+ * App.jsx — root entry point.
+ *
+ * Delegates to DayflowShell for the demo UI.
+ * The repo lead (Person 1) will replace this delegation with real
+ * auth-aware routing (React Router + protected routes) once the
+ * JWT session layer is merged on the main branch.
+ */
 function App() {
-  const [count, setCount] = useState(0)
-  const [api, setApi] = useState({ status: 'loading' })
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then((data) => setApi({ status: 'ok', data }))
-      .catch((error) => setApi({ status: 'error', error: error.message }))
-  }, [])
-
-  return (
-    <>
-      <section id="center">
-        <div>
-          <img src={reactLogo} className="framework" alt="React logo" width="96" height="96" />
-          <img src={viteLogo} className="vite" alt="Vite logo" width="64" height="64" />
-        </div>
-        <div>
-          <h1>Vite</h1>
-          <p>
-            Frontend on Vite. API on Express. Edit <code>src/App.jsx</code> or{' '}
-            <code>server/index.js</code>.
-          </p>
-          <p>
-            {api.status === 'loading' && 'Checking API…'}
-            {api.status === 'ok' && api.data.message}
-            {api.status === 'error' && `API error: ${api.error}`}
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-    </>
-  )
+  return <DayflowShell />
 }
 
 export default App
