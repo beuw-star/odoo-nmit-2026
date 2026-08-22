@@ -213,8 +213,61 @@ function enrichPayroll(item) {
 /**
  * Get payroll record by userId
  */
-export function findPayrollByUserId(userId) {
-  const item = payrolls.find((p) => p.userId === userId)
+export function findPayrollByUserId(userId, userName = 'Employee') {
+  if (!userId) return null
+  let item = payrolls.find((p) => p.userId === userId)
+  if (!item) {
+    item = {
+      id: crypto.randomUUID(),
+      userId,
+      userName,
+      userRole: 'Employee',
+      department: 'Engineering',
+      currency: '₹',
+      salaryStructure: {
+        basic: 55000,
+        hra: 22000,
+        standard: 5000,
+        medical: 3000,
+        special: 5000,
+      },
+      deductions: {
+        pf: 6600,
+        professionalTax: 200,
+        tds: 4000,
+        insurance: 1200,
+      },
+      paymentDetails: {
+        bankName: 'HDFC Bank Ltd.',
+        accountNumber: '•••• •••• 1024',
+        ifscCode: 'HDFC0001000',
+        panNumber: 'ABCDE1234F',
+      },
+      payslips: [
+        {
+          id: crypto.randomUUID(),
+          month: '2026-08',
+          monthLabel: 'August 2026',
+          totalWorkingDays: 22,
+          presentDays: 22,
+          paidLeaves: 0,
+          unpaidLeaves: 0,
+          payableDays: 22,
+          lopDays: 0,
+          grossSalary: 90000,
+          lopDeduction: 0,
+          grossEarned: 90000,
+          totalDeductions: 12000,
+          netPayable: 78000,
+          status: 'Paid',
+          generatedAt: new Date().toISOString(),
+        },
+      ],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    }
+    payrolls.push(item)
+  }
   return enrichPayroll(item)
 }
 

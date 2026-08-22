@@ -1,5 +1,5 @@
 import mongoose, { Schema } from 'mongoose'
-import '../../models/user.model.js'
+import '../auth/user.model.js'
 
 const personalDetailsSchema = new Schema(
   {

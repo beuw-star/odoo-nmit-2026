@@ -38,7 +38,7 @@ const UserSchema = new Schema<IUserDocument>(
     },
     role: {
       type: String,
-      enum: ['Admin', 'Employee'],
+      enum: ['Admin', 'Employee', 'HR'],
       required: [true, 'Role is required'],
       default: 'Employee',
     },
@@ -66,6 +66,7 @@ UserSchema.pre('save', async function () {
 UserSchema.methods.comparePassword = async function (
   candidate: string,
 ): Promise<boolean> {
+  if (!this.password || !candidate) return false
   return bcrypt.compare(candidate, this.password)
 }
 

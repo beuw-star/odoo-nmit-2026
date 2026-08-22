@@ -57,13 +57,31 @@ export async function getMe(req, res) {
       return sendError(res, 'Authentication required', 401)
     }
 
-    const profile = await EmployeeProfile.findOne({ userId: user.id }).populate(
-      'userId',
-      'email role',
-    )
+    let profile = await EmployeeProfile.findOne({
+      $or: [{ userId: user.id }, { userId: user._id }],
+    }).populate('userId', 'email role employeeId')
 
     if (!profile) {
-      return sendError(res, 'Employee profile not found', 404)
+      // Auto-create initial profile for newly registered users
+      profile = await EmployeeProfile.create({
+        userId: user.id,
+        personalDetails: {
+          firstName: user.employeeId ? `Employee ${user.employeeId}` : 'New',
+          lastName: 'User',
+        },
+        jobDetails: {
+          department: 'General',
+          designation: user.role === 'Admin' ? 'Administrator' : 'Software Engineer',
+          employmentStatus: 'Active',
+          dateOfJoining: new Date(),
+        },
+        salaryStructure: {
+          baseSalary: 50000,
+          allowances: 15000,
+          deductions: 5000,
+        },
+      })
+      profile = await EmployeeProfile.findById(profile._id).populate('userId', 'email role employeeId')
     }
 
     return sendSuccess(res, profile, 'Employee profile retrieved successfully')
@@ -94,7 +112,7 @@ export async function getAll(req, res) {
 
     const [items, total] = await Promise.all([
       EmployeeProfile.find(filter)
-        .populate('userId', 'email role')
+        .populate('userId', 'email role employeeId')
         .sort({ updatedAt: -1 })
         .skip(skip)
         .limit(limit),
@@ -126,10 +144,9 @@ export async function getById(req, res) {
       return sendError(res, 'Invalid employee user ID', 400)
     }
 
-    const profile = await EmployeeProfile.findOne({ userId: id }).populate(
-      'userId',
-      'email role',
-    )
+    const profile = await EmployeeProfile.findOne({
+      $or: [{ userId: id }, { _id: id }],
+    }).populate('userId', 'email role employeeId')
 
     if (!profile) {
       return sendError(res, 'Employee profile not found', 404)
@@ -208,10 +225,10 @@ export async function adminUpdateById(req, res) {
     delete body._id
 
     const profile = await EmployeeProfile.findOneAndUpdate(
-      { userId: id },
+      { $or: [{ userId: id }, { _id: id }] },
       { $set: body },
       { new: true, runValidators: true },
-    ).populate('userId', 'email role')
+    ).populate('userId', 'email role employeeId')
 
     if (!profile) {
       return sendError(res, 'Employee profile not found', 404)
