@@ -4,10 +4,7 @@ import { useAuth } from '../../context/AuthContext'
 import { EditProfileModal } from '../profile/EditProfileModal'
 import { fetchMyProfile } from '../profile/employeeApi'
 import { ProfileView } from '../profile/ProfileView'
-<<<<<<< HEAD
-=======
 import CheckInOutButton from '../attendance/CheckInOutButton.jsx'
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 import {
   getFullName,
   getUserId,
@@ -75,40 +72,13 @@ export function EmployeeDashboard({ user, onNavigate }: EmployeeDashboardProps) 
   const initials = name
     ? name
         .split(' ')
-<<<<<<< HEAD
-        .map((part) => part[0])
-=======
         .filter(Boolean)
         .map((p) => p[0])
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
         .join('')
         .slice(0, 2)
         .toUpperCase()
     : 'ME'
 
-<<<<<<< HEAD
-  const activity = useMemo(() => {
-    const items = [
-      {
-        title: 'Welcome to Dayflow HRMS',
-        detail: 'Use the quick-access cards below to navigate to Profile, Attendance, Time Off, or Payroll.',
-      },
-    ]
-    if (profile?.updatedAt) {
-      items.unshift({
-        title: 'Profile record active',
-        detail: `Last updated: ${new Date(profile.updatedAt).toLocaleString()}`,
-      })
-    }
-    if (profile?.jobDetails?.employmentStatus === 'On Leave') {
-      items.unshift({
-        title: '⚠️ Leave alert',
-        detail: 'Your employment status is currently set to On Leave.',
-      })
-    }
-    return items
-  }, [profile])
-=======
   const activity = useMemo(
     () => [
       {
@@ -128,7 +98,6 @@ export function EmployeeDashboard({ user, onNavigate }: EmployeeDashboardProps) 
     ],
     [profile],
   )
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 
   function handleNavigate(target: NavTarget, path: string) {
     if (onNavigate) {
@@ -139,21 +108,12 @@ export function EmployeeDashboard({ user, onNavigate }: EmployeeDashboardProps) 
   }
 
   return (
-<<<<<<< HEAD
-    <section className="dash">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div>
-          <p className="dash-kicker">Employee workspace</p>
-          <h1>Dashboard</h1>
-          <p>Quick access to your HR tools, records, and requests.</p>
-=======
     <section className="dash" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <span className="page-pill">Employee workspace</span>
           <h1>Welcome, {profile?.personalDetails?.firstName || name || 'Employee'}</h1>
           <p>Quick access to your HR tools, punch clock, records, and requests.</p>
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
         </div>
         <button
           type="button"
@@ -167,16 +127,11 @@ export function EmployeeDashboard({ user, onNavigate }: EmployeeDashboardProps) 
 
       {error ? <p className="dash-error">{error}</p> : null}
 
-<<<<<<< HEAD
-      {/* ── Profile summary card ─────────────────────────────────────── */}
-      <div className="card profile-card" style={{ marginTop: '1rem' }}>
-=======
       {/* ── 1-Click Check In / Check Out Attendance Widget ─────────── */}
       <CheckInOutButton user={user} variant="compact" />
 
       {/* ── Profile summary card ─────────────────────────────────────── */}
       <div className="card profile-card">
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
         <div className="dash-avatar">
           {loading ? (
             <span className="skeleton skeleton-avatar" style={{ width: 80, height: 80 }} />

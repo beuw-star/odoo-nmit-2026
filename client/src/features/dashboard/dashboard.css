@@ -3,13 +3,9 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 .dash {
   text-align: left;
-<<<<<<< HEAD
-  padding: 32px 28px 60px;
-=======
   padding: 0;
   max-width: 1350px;
   margin: 0 auto;
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   color: var(--text);
 }
 

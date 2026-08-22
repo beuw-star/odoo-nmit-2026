@@ -5,24 +5,15 @@ import './attendance.css'
 /**
  * CheckInOutButton
  *
-<<<<<<< HEAD
- * Interactive punch-in / punch-out widget for employees.
-=======
  * Interactive punch-in / punch-out widget for employees with live clock,
  * duration timer, and real-time state feedback.
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
  *
  * Props:
  *   user       — { id, email, role } — current authenticated user context
  *   onAction   — optional callback fired after a successful check-in or check-out
-<<<<<<< HEAD
- */
-export default function CheckInOutButton({ user, onAction }) {
-=======
  *   variant    — 'full' | 'compact' (default: 'full')
  */
 export default function CheckInOutButton({ user, onAction, variant = 'full' }) {
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   const [status, setStatus] = useState('loading') // 'loading' | 'not-started' | 'checked-in' | 'checked-out'
   const [checkInTime, setCheckInTime] = useState(null)
   const [checkOutTime, setCheckOutTime] = useState(null)
@@ -43,11 +34,7 @@ export default function CheckInOutButton({ user, onAction, variant = 'full' }) {
   useEffect(() => {
     if (status === 'checked-in' && checkInTime) {
       timerRef.current = setInterval(() => {
-<<<<<<< HEAD
-        setElapsed(Math.floor((Date.now() - new Date(checkInTime).getTime()) / 1000))
-=======
         setElapsed(Math.max(0, Math.floor((Date.now() - new Date(checkInTime).getTime()) / 1000)))
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
       }, 1000)
     } else {
       clearInterval(timerRef.current)
@@ -70,10 +57,7 @@ export default function CheckInOutButton({ user, onAction, variant = 'full' }) {
       } else if (today.checkIn) {
         setStatus('checked-in')
         setCheckInTime(today.checkIn)
-<<<<<<< HEAD
-=======
         setElapsed(Math.max(0, Math.floor((Date.now() - new Date(today.checkIn).getTime()) / 1000)))
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
       } else {
         setStatus('not-started')
       }
@@ -102,22 +86,14 @@ export default function CheckInOutButton({ user, onAction, variant = 'full' }) {
       }
       onAction?.()
     } catch (err) {
-<<<<<<< HEAD
-      setError(err.message)
-=======
       setError(err.message || 'Action failed')
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
     } finally {
       setLoading(false)
     }
   }
 
   const formatTime = (date) => {
-<<<<<<< HEAD
-    if (!date) return '--:--:--'
-=======
     if (!date) return '—'
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
     return new Date(date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
   }
 
@@ -129,21 +105,6 @@ export default function CheckInOutButton({ user, onAction, variant = 'full' }) {
   }
 
   const statusConfig = {
-<<<<<<< HEAD
-    'loading':      { label: 'Loading…',    color: 'var(--clr-muted)',   dot: '#888' },
-    'not-started':  { label: 'Not Started', color: 'var(--clr-absent)',  dot: '#ef4444' },
-    'checked-in':   { label: 'Checked In',  color: 'var(--clr-present)', dot: '#22c55e' },
-    'checked-out':  { label: 'Checked Out', color: 'var(--clr-leave)',   dot: '#60a5fa' },
-  }
-
-  const cfg = statusConfig[status]
-
-  const btnLabel = () => {
-    if (loading) return 'Please wait…'
-    if (status === 'not-started') return 'Check In'
-    if (status === 'checked-in') return 'Check Out'
-    return 'Day Complete'
-=======
     'loading':      { label: 'Checking Status…', color: '#94a3b8', dot: '#94a3b8' },
     'not-started':  { label: 'Not Checked In',   color: '#fbbf24', dot: '#fbbf24' },
     'checked-in':   { label: 'Currently Active', color: '#34d399', dot: '#34d399' },
@@ -157,13 +118,10 @@ export default function CheckInOutButton({ user, onAction, variant = 'full' }) {
     if (status === 'not-started') return '⚡ Check In Now'
     if (status === 'checked-in') return '🛑 Check Out'
     return '✓ Completed for Today'
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   }
 
   const btnDisabled = loading || status === 'loading' || status === 'checked-out'
 
-<<<<<<< HEAD
-=======
   if (variant === 'compact') {
     return (
       <div className="card att-compact-widget" style={{ padding: '1.25rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
@@ -199,7 +157,6 @@ export default function CheckInOutButton({ user, onAction, variant = 'full' }) {
     )
   }
 
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   return (
     <div className="att-card att-checkinout">
       {/* Live clock */}
@@ -229,11 +186,7 @@ export default function CheckInOutButton({ user, onAction, variant = 'full' }) {
 
       {/* Elapsed */}
       <div className="att-elapsed">
-<<<<<<< HEAD
-        <span className="att-elapsed-label">Elapsed</span>
-=======
         <span className="att-elapsed-label">Elapsed Work Duration</span>
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
         <span className="att-elapsed-value">{formatElapsed(elapsed)}</span>
       </div>
 

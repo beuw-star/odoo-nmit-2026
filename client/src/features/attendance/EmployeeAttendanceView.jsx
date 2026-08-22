@@ -1,9 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { getMyRecords } from './attendanceApi.js'
-<<<<<<< HEAD
-=======
 import CheckInOutButton from './CheckInOutButton.jsx'
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
 import './attendance.css'
 
 const STATUS_BADGE = {
@@ -25,19 +22,11 @@ function formatTime(date) {
 
 function formatDate(date) {
   if (!date) return '—'
-<<<<<<< HEAD
-  return new Date(date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
-}
-
-function formatDuration(minutes) {
-  if (minutes == null) return '—'
-=======
   return new Date(date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
 }
 
 function formatDuration(minutes) {
   if (minutes == null || minutes === 0) return '—'
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
   return `${h}h ${m}m`
@@ -47,11 +36,7 @@ function formatDuration(minutes) {
  * EmployeeAttendanceView
  *
  * Scoped strictly to the authenticated user's own records.
-<<<<<<< HEAD
- * Displays a toggleable Daily / Weekly view with color-coded status badges.
-=======
  * Features an interactive punch clock (Check In / Check Out) and a toggleable Daily / Weekly log.
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
  *
  * Props:
  *   user — { id, email, role }
@@ -80,87 +65,6 @@ export default function EmployeeAttendanceView({ user }) {
   }, [fetchRecords])
 
   return (
-<<<<<<< HEAD
-    <div className="att-card att-employee-view">
-      {/* Header */}
-      <div className="att-section-header">
-        <h2 className="att-section-title">My Attendance</h2>
-        <div className="att-toggle" role="group" aria-label="View mode">
-          <button
-            id="att-view-weekly"
-            className={`att-toggle-btn${view === 'weekly' ? ' att-toggle-btn--active' : ''}`}
-            onClick={() => setView('weekly')}
-          >
-            Weekly
-          </button>
-          <button
-            id="att-view-daily"
-            className={`att-toggle-btn${view === 'daily' ? ' att-toggle-btn--active' : ''}`}
-            onClick={() => setView('daily')}
-          >
-            Daily
-          </button>
-        </div>
-      </div>
-
-      {/* Legend */}
-      <div className="att-legend">
-        {Object.entries(STATUS_BADGE).map(([key, { cls, label }]) => (
-          <span key={key} className={`att-badge ${cls}`}>{label}</span>
-        ))}
-      </div>
-
-      {/* Content */}
-      {loading && (
-        <div className="att-loading-row">
-          <span className="att-spinner" />
-          <span>Loading records…</span>
-        </div>
-      )}
-
-      {error && <p className="att-error" role="alert">{error}</p>}
-
-      {!loading && !error && records.length === 0 && (
-        <div className="att-empty">No records found for this period.</div>
-      )}
-
-      {!loading && !error && records.length > 0 && (
-        <div className="att-table-wrapper">
-          <table className="att-table" aria-label="My attendance records">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Status</th>
-                <th>Check In</th>
-                <th>Check Out</th>
-                <th>Duration</th>
-              </tr>
-            </thead>
-            <tbody>
-              {records.map((rec) => (
-                <tr key={rec._id} className="att-table-row">
-                  <td>{formatDate(rec.date)}</td>
-                  <td><StatusBadge status={rec.status} /></td>
-                  <td>{formatTime(rec.checkIn)}</td>
-                  <td>{formatTime(rec.checkOut)}</td>
-                  <td>{formatDuration(rec.workDuration)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      <button
-        id="att-refresh-my"
-        className="att-refresh-btn"
-        onClick={fetchRecords}
-        disabled={loading}
-        aria-label="Refresh attendance records"
-      >
-        ↻ Refresh
-      </button>
-=======
     <div className="attendance-view" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       {/* Header banner */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
@@ -289,7 +193,6 @@ export default function EmployeeAttendanceView({ user }) {
           </div>
         )}
       </div>
->>>>>>> 818e98c02ca593c1b60a182737003a6a0150f812
     </div>
   )
 }
