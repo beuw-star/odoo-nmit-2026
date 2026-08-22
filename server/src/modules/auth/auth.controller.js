@@ -66,9 +66,12 @@ export async function signup(req, res, next) {
 
     const { employeeId, email, password, role } = req.body
 
-    const existingUser = await User.findOne({
-      $or: [{ email: email.toLowerCase() }, { employeeId }],
-    })
+    const orConditions = [{ email: email.toLowerCase() }]
+    if (employeeId) {
+      orConditions.push({ employeeId })
+    }
+
+    const existingUser = await User.findOne({ $or: orConditions })
     if (existingUser) {
       const field = existingUser.email === email.toLowerCase() ? 'Email' : 'Employee ID'
       return respond(res, 409, false, null, `${field} is already registered`)

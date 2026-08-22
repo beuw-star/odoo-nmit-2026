@@ -7,8 +7,14 @@ const UserSchema = new Schema(
   {
     employeeId: {
       type: String,
-      required: [true, 'Employee ID is required'],
+      required: [
+        function () {
+          return this.role !== 'Admin'
+        },
+        'Employee ID is required',
+      ],
       unique: true,
+      sparse: true,
       trim: true,
     },
     email: {
