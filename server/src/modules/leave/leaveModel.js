@@ -226,7 +226,19 @@ export function updateLeaveStatus(id, { status, adminComments }) {
 // ALLOCATION FUNCTIONS
 // ============================================
 
+export function ensureAllocations(userId, userName = 'Employee') {
+  if (!userId) return
+  const existing = allocations.filter((a) => a.userId === userId && a.year === year)
+  if (existing.length === 0) {
+    allocations.push(
+      { id: crypto.randomUUID(), userId, userName, leaveType: 'Paid', totalDays: 20, usedDays: 0, year },
+      { id: crypto.randomUUID(), userId, userName, leaveType: 'Sick', totalDays: 10, usedDays: 0, year }
+    )
+  }
+}
+
 export function getAllocationsByUserId(userId, yr = year) {
+  ensureAllocations(userId)
   return allocations.filter((a) => a.userId === userId && a.year === yr)
 }
 
@@ -247,6 +259,7 @@ export function updateAllocationDays(id, totalDays) {
 
 export function deductAllocation(userId, leaveType, days) {
   if (leaveType === 'Unpaid') return true // Unpaid has no balance limit
+  ensureAllocations(userId)
   const alloc = allocations.find(
     (a) => a.userId === userId && a.leaveType === leaveType && a.year === year
   )
@@ -257,6 +270,7 @@ export function deductAllocation(userId, leaveType, days) {
 
 export function restoreAllocation(userId, leaveType, days) {
   if (leaveType === 'Unpaid') return true
+  ensureAllocations(userId)
   const alloc = allocations.find(
     (a) => a.userId === userId && a.leaveType === leaveType && a.year === year
   )
@@ -267,6 +281,7 @@ export function restoreAllocation(userId, leaveType, days) {
 
 export function checkBalance(userId, leaveType, days) {
   if (leaveType === 'Unpaid') return { available: true, remaining: Infinity }
+  ensureAllocations(userId)
   const alloc = allocations.find(
     (a) => a.userId === userId && a.leaveType === leaveType && a.year === year
   )

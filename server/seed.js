@@ -1,16 +1,21 @@
 import 'dotenv/config'
 import mongoose from 'mongoose'
-import { User } from './src/models/user.model.js'
+import { User } from './src/modules/auth/user.model.js'
 import { EmployeeProfile } from './src/modules/employee/employee.model.js'
 import { Attendance } from './src/modules/attendance/index.js'
 
-const MONGO_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/dayflow'
+const MONGO_URI =
+  process.env.MONGODB_URI ||
+  process.env.MONGO_URI ||
+  'mongodb://127.0.0.1:27017/dayflow'
 
 const sampleUsers = [
   {
+    employeeId: 'EMP-001',
     email: 'admin@dayflow.internal',
     password: 'password123',
     role: 'Admin',
+    isEmailVerified: true,
     profile: {
       personalDetails: {
         firstName: 'Sarah',
@@ -40,17 +45,28 @@ const sampleUsers = [
         allowances: 25000,
         deductions: 15000,
       },
-      profilePicture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+      profilePicture:
+        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
       documents: [
-        { title: 'Employment Agreement', fileUrl: 'https://example.com/docs/employment_connor.pdf', uploadedAt: new Date('2021-01-15') },
-        { title: 'ID Verification', fileUrl: 'https://example.com/docs/id_connor.pdf', uploadedAt: new Date('2021-01-15') },
+        {
+          title: 'Employment Agreement',
+          fileUrl: 'https://example.com/docs/employment_connor.pdf',
+          uploadedAt: new Date('2021-01-15'),
+        },
+        {
+          title: 'ID Verification',
+          fileUrl: 'https://example.com/docs/id_connor.pdf',
+          uploadedAt: new Date('2021-01-15'),
+        },
       ],
     },
   },
   {
+    employeeId: 'EMP-002',
     email: 'hr@dayflow.internal',
     password: 'password123',
-    role: 'HR',
+    role: 'Admin',
+    isEmailVerified: true,
     profile: {
       personalDetails: {
         firstName: 'Marcus',
@@ -80,16 +96,23 @@ const sampleUsers = [
         allowances: 12000,
         deductions: 8000,
       },
-      profilePicture: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+      profilePicture:
+        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
       documents: [
-        { title: 'HR Certification', fileUrl: 'https://example.com/docs/shrm_vance.pdf', uploadedAt: new Date('2022-03-01') },
+        {
+          title: 'HR Certification',
+          fileUrl: 'https://example.com/docs/shrm_vance.pdf',
+          uploadedAt: new Date('2022-03-01'),
+        },
       ],
     },
   },
   {
+    employeeId: 'EMP-003',
     email: 'alex.rivera@dayflow.internal',
     password: 'password123',
     role: 'Employee',
+    isEmailVerified: true,
     profile: {
       personalDetails: {
         firstName: 'Alex',
@@ -119,17 +142,28 @@ const sampleUsers = [
         allowances: 15000,
         deductions: 11000,
       },
-      profilePicture: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80',
+      profilePicture:
+        'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80',
       documents: [
-        { title: 'Offer Letter', fileUrl: 'https://example.com/docs/offer_rivera.pdf', uploadedAt: new Date('2022-06-15') },
-        { title: 'Tax W-4 Form', fileUrl: 'https://example.com/docs/w4_rivera.pdf', uploadedAt: new Date('2022-06-15') },
+        {
+          title: 'Offer Letter',
+          fileUrl: 'https://example.com/docs/offer_rivera.pdf',
+          uploadedAt: new Date('2022-06-15'),
+        },
+        {
+          title: 'Tax W-4 Form',
+          fileUrl: 'https://example.com/docs/w4_rivera.pdf',
+          uploadedAt: new Date('2022-06-15'),
+        },
       ],
     },
   },
   {
+    employeeId: 'EMP-004',
     email: 'priya.sharma@dayflow.internal',
     password: 'password123',
     role: 'Employee',
+    isEmailVerified: true,
     profile: {
       personalDetails: {
         firstName: 'Priya',
@@ -159,16 +193,23 @@ const sampleUsers = [
         allowances: 14000,
         deductions: 9500,
       },
-      profilePicture: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
+      profilePicture:
+        'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
       documents: [
-        { title: 'Portfolio Certificate', fileUrl: 'https://example.com/docs/portfolio_sharma.pdf', uploadedAt: new Date('2023-01-10') },
+        {
+          title: 'Portfolio Certificate',
+          fileUrl: 'https://example.com/docs/portfolio_sharma.pdf',
+          uploadedAt: new Date('2023-01-10'),
+        },
       ],
     },
   },
   {
+    employeeId: 'EMP-005',
     email: 'david.chen@dayflow.internal',
     password: 'password123',
     role: 'Employee',
+    isEmailVerified: true,
     profile: {
       personalDetails: {
         firstName: 'David',
@@ -198,9 +239,14 @@ const sampleUsers = [
         allowances: 18000,
         deductions: 12000,
       },
-      profilePicture: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+      profilePicture:
+        'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
       documents: [
-        { title: 'AWS Architect Certificate', fileUrl: 'https://example.com/docs/aws_chen.pdf', uploadedAt: new Date('2023-05-20') },
+        {
+          title: 'AWS Architect Certificate',
+          fileUrl: 'https://example.com/docs/aws_chen.pdf',
+          uploadedAt: new Date('2023-05-20'),
+        },
       ],
     },
   },
@@ -223,9 +269,11 @@ async function seedDatabase() {
 
     for (const item of sampleUsers) {
       const user = await User.create({
+        employeeId: item.employeeId,
         email: item.email,
         password: item.password,
         role: item.role,
+        isEmailVerified: item.isEmailVerified,
       })
 
       const profile = await EmployeeProfile.create({
@@ -234,7 +282,9 @@ async function seedDatabase() {
       })
 
       createdUsers.push({ user, profile })
-      console.log(`  + Created user: ${user.email} (${user.role}) → Profile: ${item.profile.personalDetails.firstName} ${item.profile.personalDetails.lastName}`)
+      console.log(
+        `  + Created user: [${user.employeeId}] ${user.email} (${user.role}) → Profile: ${item.profile.personalDetails.firstName} ${item.profile.personalDetails.lastName}`,
+      )
     }
 
     console.log('Generating attendance history records...')
@@ -251,7 +301,9 @@ async function seedDatabase() {
         const checkOut = new Date(recordDate)
         checkOut.setHours(17, Math.floor(Math.random() * 30), 0, 0)
 
-        const workDuration = Math.round((checkOut.getTime() - checkIn.getTime()) / 60000)
+        const workDuration = Math.round(
+          (checkOut.getTime() - checkIn.getTime()) / 60000,
+        )
 
         await Attendance.create({
           userId: user._id,
@@ -269,8 +321,12 @@ async function seedDatabase() {
     console.log('🎉 Database seeding completed successfully!')
     console.log(`Database name: ${mongoose.connection.name}`)
     console.log(`Total Users: ${await User.countDocuments()}`)
-    console.log(`Total Employee Profiles: ${await EmployeeProfile.countDocuments()}`)
-    console.log(`Total Attendance Records: ${await Attendance.countDocuments()}`)
+    console.log(
+      `Total Employee Profiles: ${await EmployeeProfile.countDocuments()}`,
+    )
+    console.log(
+      `Total Attendance Records: ${await Attendance.countDocuments()}`,
+    )
     console.log('=============================================\n')
 
     await mongoose.disconnect()
